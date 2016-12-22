@@ -2,7 +2,7 @@
 
 ##Design flow from SW to Xeon/FPGA
 
-0) Environment Setup: [Setup Instructions](Env-Setup.md)
+0) Environment Setup: [Setup Instructions](Env-Setup)
 
 1) Partition code into a Software Driver and a Software Version of the To-Be-Developed Hardware Accelerator: [Software first](Software-Only.md)
 
