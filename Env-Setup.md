@@ -24,19 +24,19 @@ Here are the steps we recommend:
 wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
 tar xvfz systemc-2.3.1.tgz
 cd systemc-2.3.1
-mkdir -p /opt/systemc/2.3.1
-configure --prefix=/opt/systemc/2.3.1
+sudo mkdir -p /opt/systemc/2.3.1
+./configure --prefix=/opt/systemc/2.3.1
 make
-make install
+sudo make install
 ```
 
 5) Download and install the latest GoogleTest
 ```
 cd /opt
-git clone https://github.com/google/googletest
+sudo git clone https://github.com/google/googletest
 cd googletest/googletest
 cd make
-make
+sudo make
 ```
 
 6) Clone source code
