@@ -19,14 +19,46 @@ Here are the steps we recommend:
 
    See doc/CHEATSHEET how to use grip or use standard javascript rendering
 
-4) Download SystemC 2.3.1 from http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz. Install it using standard configure/make/make install sequence
+4) Download and install SystemC
+```
+wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
+tar xvfz systemc-2.3.1.tgz
+cd systemc-2.3.1
+mkdir -p /opt/systemc/2.3.1
+configure --prefix=/opt/systemc/2.3.1
+make
+make install
+```
 
-5) Download and install the latest Google Test from https://github.com/google/googletest
+5) Download and install the latest GoogleTest
+```
+cd /opt
+git clone https://github.com/google/googletest
+cd googletest/googletest
+cd make
+make
+```
+
+6) Clone source code
+```
+git clone https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators.git
+cd rapid-design-methods-for-developing-hardware-accelerators
+```
+or if the long name is annoying:
+```
+git clone https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators.git hld
+cd hld
+```
 
 6) Set environment variables:
 
-* HLD_ROOT to point to the git root directory `hld_fpga-sysc`
+* HLD_ROOT to point to the git root directory `rapid-design-methods-for-developing-hardware-accelerators`.
 * SC_DIR to point to the installation of SystemC ($(SC_DIR)/include should exists)
 * GTEST_DIR to point to the installation of Google Test
 
-7) You may want to edit $HLD_ROOT/common/Makefile.inc. 
+For example,
+```bash
+export HLD_ROOT=`pwd`
+export SC_DIR=/opt/systemc/2.3.1
+export GTEST_DIR=/opt/googletest/googletest
+```
