@@ -1,6 +1,6 @@
 #ASE simulation
 
-For details on how to set up ASE simulation, please refer to the ASE User Guide. To enable performance simulator with ASE, please refer to section [Performance Simulator](ASE-perf.md). 
+For details on how to set up ASE simulation, please refer to the ASE User Guide. To enable performance simulator with ASE, please refer to section [Performance Simulator](ASE-perf). 
 The only change needed is to the `vlog_files.list` file.
 
 ```

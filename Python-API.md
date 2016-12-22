@@ -1,6 +1,6 @@
 #Python Interface Spec API
 
-See [Code Generation section](Code-Generation.md) for usage guidelines.
+See [Code Generation section](Code-Generation) for usage guidelines.
 
 ##Basic Features
 Sample of a basic interface spec in Python:
@@ -53,7 +53,7 @@ dut.add_ut( UserType("CycleExistInfo",[UnsignedIntField("info")]) )
 
 ##Memory Interface Types
 ####TypedRead
-TypedRead defines a burst read port bundle and a corresponding AccIn load-unit([C++ reference guide](Memory-API.md)). It can be used for both streaming and random accesses. The responses will arrive in the same order as requests were sent.
+TypedRead defines a burst read port bundle and a corresponding AccIn load-unit([C++ reference guide](Memory-API)). It can be used for both streaming and random accesses. The responses will arrive in the same order as requests were sent.
 
 **`TypedRead (ty, nm, buf_size_in_cl = "128", max_burst_count = "1<<24", buf_size_in_burst_reqs = None)`**
   - `ty` - *String* - payload type (one of [User Interface Type](#user-interface-types))
@@ -64,7 +64,7 @@ TypedRead defines a burst read port bundle and a corresponding AccIn load-unit([
 
 
 ####SingleRead
-SingleRead represents a random access read port and a corresponding AccIn load-unit ([C++ reference guide](Memory-API.md)). It should be used for random read requests only. The responses may come out of order. The unit may have better performance than the `TypedRead` port for this memory access pattern.
+SingleRead represents a random access read port and a corresponding AccIn load-unit ([C++ reference guide](Memory-API)). It should be used for random read requests only. The responses may come out of order. The unit may have better performance than the `TypedRead` port for this memory access pattern.
 
 **`SingleRead(ty, tag_ty, nm, buf_size = "128")`**
   - `ty` - *String* - payload type (one of [User Interface Type](#user-interface-types))
@@ -75,7 +75,7 @@ SingleRead represents a random access read port and a corresponding AccIn load-u
 
 
 ####TypedWrite
-TypedWrite represents a streaming write port and a corresponding store-unit ([C++ reference guide](Memory-API.md)) 
+TypedWrite represents a streaming write port and a corresponding store-unit ([C++ reference guide](Memory-API)) 
 
 **`TypedWrite(ty, nm)`**
   - `ty` - *String* - payload type (one of [User Interface Type](#user-interface-types))

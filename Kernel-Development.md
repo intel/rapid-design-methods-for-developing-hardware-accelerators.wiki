@@ -334,7 +334,7 @@ In the main execution loop, we check to see if our loop counter has reached its 
     }
 ```
 The `start`, `done`, and `config` variables are `sc_signal`s specified in the (generated) interface of the model.
-See the [Memory API page](Memory-API.md) for more details on the memory system including the different types that are available. See the [HLS IOLib page](HLS-IOLib-Spec.md) for information on how to perform blocking and non-blocking put and get communications.
+See the [Memory API page](Memory-API) for more details on the memory system including the different types that are available. See the [HLS IOLib page](HLS-IOLib-Spec) for information on how to perform blocking and non-blocking put and get communications.
 
 Here is the final code for this thread:
 ```cpp
@@ -402,7 +402,7 @@ Similar code is used for the `out` address request thread.
 ```
 
 #Running your first SystemC Kernel Code Simulation
-We can now link the software driver code from our earlier [page](Software-Only.md) together with our kernel implementation.
+We can now link the software driver code from our earlier [page](Software-Only) together with our kernel implementation.
 Here are the first few lines of the driver code again:
 ```cpp
 #include "gtest/gtest.h"

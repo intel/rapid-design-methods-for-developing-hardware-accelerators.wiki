@@ -320,12 +320,12 @@ public:
 ```
 (Here the generator code is not included. See the documentation for the `-x` and `-d` [command line options to cog](http://nedbatchelder.com/code/cog/index.html#h_running_cog))
 
-Address calculation methods are provided as well. These should be compatible with the basic version of this class we generated in the [software only section](Software-Only.md).
+Address calculation methods are provided as well. These should be compatible with the basic version of this class we generated in the [software only section](Software-Only).
 
 ##Generating the Code
 
 In addition to the user types and the `Config` type descriptions, more code can be generated from this simple information, including;
-- a starting [template](Kernel-Development.md) for the accelerator's SystemC kernel complete with memory interface declarations and SC_MODULE boilerplate,
+- a starting [template](Kernel-Development) for the accelerator's SystemC kernel complete with memory interface declarations and SC_MODULE boilerplate,
 - a SystemC test bench for simulating your kernel,
 - SystemC code to wrap the kernel with a custom memory system,
 - a second SystemC test bench for simulating your kernel and the memory system together, and
@@ -344,7 +344,7 @@ We can also generate good starting point code for your CTHREADS by add more info
 $HLD_ROOT/scripts/systemc-gen/gen-all-cthreads.py
 $HLD_ROOT/scripts/systemc-gen/gen-all-modules.py
 ```
-(This last one invokes more advanced features used to generate internal module hierarchy. See [Python API](Python-API.md) for a more complete description.)
+(This last one invokes more advanced features used to generate internal module hierarchy. See [Python API](Python-API) for a more complete description.)
 The complete `dut_params.py` file is as follows.
 ```python
 #!/usr/bin/env python3
