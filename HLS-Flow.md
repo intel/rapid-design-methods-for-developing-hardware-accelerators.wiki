@@ -1,0 +1,65 @@
+
+
+#How to get the tool
+You will need Cadence(R) C-to-Silicon Compiler tool version 14.2 and a Cadence Stratus license.
+For academic users, start at [Cadence University software program](https://www.cadence.com/content/cadence-www/global/en_US/home/services/cadence-academic-network/university-software-program.html) for license requests. Any Cadence University program member who has updated their licenses this year should automatically have Stratus licenses. Others can request Stratus to be added to their licenses.
+To download the tool go to [Cadence Downloads Page](https://downloads.cadence.com/ESDWeb/ReleaseDetail.eo?methodToCall=viewReleaseDetail&platform=LINUX&releaseName=CTOS142)
+
+#High-Level Synthesis Flow
+We synthesize module *_acc, e.g. memcpy_acc. This module has the interface that will let us plug in the generated RTL into the rest of the RTL as is. In addition, the RTL integration flow supports the multi_acc_template with several combinations of read/write ports (RD-WR: 2-1, 2-2, 4-1, 4-4).
+
+In order for the HLS tool to identify the top module that will be synthesized the following is needed in the source code (e.g. in the end of memcpy_hls.h)
+
+```cpp
+#if defined (USE_CTOS) && (__SYNTHESIS__)
+SC_MODULE_EXPORT(memcpy_acc);
+#endif
+```
+
+Below is an example of the HLS script to build the design.  
+
+```
+close_design
+new_design memcpy_acc 
+set_attr design_dir "" /designs/memcpy_acc 
+set_attr auto_write_models true /designs/memcpy_acc 
+define_sim_config -model_dir ./model  /designs/memcpy_acc 
+set_attr source_files ../memcpy_hls.h /designs/memcpy_acc 
+set_attr compile_flags "-w -I../../common -I../../accio -I../../acctempl -DUSE_HLS -D__SYNTHESIS__ -DUSE_CTOS" /designs/memcpy_acc 
+set_attr top_module_path memcpy_acc /designs/memcpy_acc 
+set_attr build_flat true /designs/memcpy_acc 
+set_attr prototype_memory_launch_delay 200 /designs/memcpy_acc 
+set_attr prototype_memory_setup_delay 100 /designs/memcpy_acc 
+
+define_clock -name clk  -period 3000  -rise 0  -fall 1500  
+set_attr tech_lib_names NangateOpenCellLibrary_PDKv1_3_v2010_12/Front_End/Liberty/NLDM/NangateOpenCellLibrary_typical.lib /designs/memcpy_acc 
+set_attr enable_multiple_pipeline_stalls true /designs/memcpy_acc
+build -verbose
+```
+
+We use the Nangate ASIC library in the HLS script. The technology library is used in the HLS flow to characterize timing of arithmentic and logic operators of the design. Even though there is support for FPGA-based designs, a particular FPGA part may not be available. Because the memory subsystem is modeled at a cycle-accurate level, the timing estimation accuracy is not important for the memory components. It may be still important for kernel synthesis especially if kernel logic needs pipelining. We suggest to perform simple tuning of cycle delay in HLS estimations and post-FPGA synthesis and place-and-routing timing report.
+
+The HLS tool generates RTL right after build stage and we strongly encourage to start validating this RTL through ASE flows. Various mismatches between SystemC and post-build RTL may occur, usually for the following reasons:
+
+* By default, SystemC design is compiled with TLM version of channels (vs. synthesizable) because the TLM communication is faster to simulate. However, that may hide HW related issues in your design such as channel reset. Thus, in addition to testing your SystemC with TLM version of channels, we strongly recommend compiling your design with USE_HLS parameter set (e.g. `make USE_HLS=1` and rerun the tests. 
+* All ga::tlm_fifo_in/ga::tlm_fifo_out ports have to be connected to clk/rst in constructors (see examples) and reset in CTHREADs (note different reset for put/get operations). This can be captured when compiled with `USE_HLS=1`
+* Reset problem may also happen for module fields. In SystemC simulation, there is no explicit uninitialized state of a variable and often module field variables are initialized with default values. Moreover, initialization of variables outside the reset sections of threads (e.g. in a constructor) is not honored by HLS tools. In RTL, it may result in an X state that may get propageted incorrectly through the logic. All control related state variables should be initialized in the reset section of threads where there are used. 
+
+We recommend the following micro-architectural commands after the design is built and tested. The commands below are for the memory susbsystem. 
+
+```
+inline [find -behavior *]
+foreach arr [find -array *response_data_array_data_words] {restructure_array -3 $arr}
+foreach loop [find -node "*UNROLL*_for_begin*"] {unroll_loop $loop}
+foreach loop [find -node "*RESET*_for_begin*"] {unroll_loop $loop}
+
+#flatten all arrays in memory subsystem that can be flattened
+
+allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_mem_in_available_slots_m_buf_tag
+allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_mem_in_request_queue_m_buf_tag
+allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_typed_in_out_requests_m_buf_addr_offset
+allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_typed_in_out_requests_m_buf_size
+allocate_prototype_memory /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_mem_in_response_data_array_data_words
+```
+
+
