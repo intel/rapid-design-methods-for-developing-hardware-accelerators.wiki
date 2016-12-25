@@ -10,36 +10,30 @@ Here are the steps we recommend:
    `source COG_ENV_DIR/bin/activate.csh`
    
 2) Install cog app (you may need to set the proxy in your environment as it will require internet connection):
-   `pip install cogapp`
-   
+   `pip install cogapp` or perhaps `pip3 install cogapp` if you aren't installing in a virtual environment.
 
-3) If you want to use grip to render the wiki (doc/wiki), install it using:
-
-   `pip install grip`
-
-   See doc/CHEATSHEET how to use grip or use standard javascript rendering
-
-4) Download and install SystemC
+3) Download and install SystemC (in the home directory):
 ```
+cd $HOME
 wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
 tar xvfz systemc-2.3.1.tgz
 cd systemc-2.3.1
-sudo mkdir -p /opt/systemc/2.3.1
-./configure --prefix=/opt/systemc/2.3.1
+mkdir build
+cd build
+../configure
 make
-sudo make install
+make install
 ```
 
-5) Download and install the latest GoogleTest
+4) Download and install the latest GoogleTest (also in the home directory):
 ```
-cd /opt
-sudo git clone https://github.com/google/googletest
-cd googletest/googletest
-cd make
-sudo make
+cd $HOME
+git clone https://github.com/google/googletest
+cd googletest/googletest/make
+make
 ```
 
-6) Clone source code
+5) Clone source tree
 ```
 git clone https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators.git
 cd rapid-design-methods-for-developing-hardware-accelerators
@@ -53,12 +47,12 @@ cd hld
 6) Set environment variables:
 
 * HLD_ROOT to point to the git root directory `rapid-design-methods-for-developing-hardware-accelerators`.
-* SC_DIR to point to the installation of SystemC ($(SC_DIR)/include should exists)
+* SC_DIR to point to the installation of SystemC ($(SC_DIR)/include should exist)
 * GTEST_DIR to point to the installation of Google Test
 
 For example,
 ```bash
 export HLD_ROOT=`pwd`
-export SC_DIR=/opt/systemc/2.3.1
-export GTEST_DIR=/opt/googletest/googletest
+export SC_DIR=$HOME/systemc-2.3.1
+export GTEST_DIR=$HOME/googletest/googletest
 ```
