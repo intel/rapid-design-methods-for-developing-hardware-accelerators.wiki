@@ -35,7 +35,7 @@ if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```
 We first import the common code from `cog_acctempl`, assign the DUT name `vectoradd`, and specify the one usertype.
-This type `Blk` is comprised of 16 element array of `unsigned int`. (We will add to the generated code for this this class an `operator+` method implementing 16-element vector addition.)
+This type `Blk` is comprised of 16 element array of `unsigned int`. (We will add to the generated code for this class an `operator+` method implementing 16-element vector addition.)
 
 There are two streaming input ports and one streaming output port to the memory system. We parameterize the size of the read response buffer using compile time constant `__inp_Slots__`. The number of reads requested can be as large as "1 << 30" and we need only one simulataneous burst request (we request all items at the start of the computation.)
 
@@ -46,4 +46,120 @@ All memory request operations are performed by the address generation threads. T
 
 ###Process Diagram
 ![pict](images/vectoradd-process-graph.png)
+
+###Custom Code
+We specify `__inp_Slots__` at the beginning of `vectoradd_hls.h`:
+```cpp
+...
+#include "types.h"
+
+#ifndef __inp_Slots__
+#define __inp_Slots__ 128
+#endif
+
+#include "Config.h"
+...
+```
+
+We add the following function that acts on `Blk` class objects producing a SIMD-like vector addition:
+```cpp
+Blk operator+(const Blk &b1, const Blk &b2)
+{
+  Blk result;
+ UNROLL_BLK_ADD:
+  for (unsigned i = 0; i < 16; ++i) {
+    result.words[i] = b1.words[i] + b2.words[i];
+  }
+  return result;
+}
+```
+The label `UNROLL_BLK_ADD` identfies this loop as a unrolling candidate for the high-level synthesis.
+
+The custom thread code consists of three address generators that look something like this:
+```cpp
+void ina_addr_gen() {
+  inaReqOut.reset_put(); // type: MemTypedReadReqType<Blk>
+
+  bool already_sent = false;
+
+  wait();
+  while (1) {
+    if ( start) {
+
+      if ( !already_sent) {
+        inaReqOut.put( MemTypedReadReqType<Blk>( config.read().getInaAddr( 0), config.read().get_n() >> 4));
+        already_sent = true;
+      }
+
+    }
+    wait();
+  }
+}
+```
+Here we send exactly one request to stream `get_n()` divided by 16 `Blk` objects from memory.
+
+The main thread, called `fetcher`, performs the vector addition:
+```cpp
+void fetcher() {
+  inaRespIn.reset_get(); // type: MemTypedReadRespType<Blk>
+  inbRespIn.reset_get(); // type: MemTypedReadRespType<Blk>
+  outDataOut.reset_put(); // type: MemTypedWriteDataType<Blk>
+
+  unsigned int ip = 0;
+
+  done = false;
+  wait();
+  while (1) {
+    if ( start) {
+      // check if it was the the last one (we process 16 elements at a time)
+      if ( ip != (config.read().get_n() >> 4)) {
+        // read two Blk objects, vector add (from class Blk), and write
+        outDataOut.put( inaRespIn.get().data + inbRespIn.get().data);
+        ++ip;
+      } else {
+        done = true;
+      }
+    }
+    wait();
+  }
+}
+```
+We count the number of `Blk` objects streamed from memory response ports `inaRespIn` and `inbRespIn`. When we have received all that were requested, we assert the `done` signal. Note the use of `operator+` on `Blk` objects, and the implicit conversion from a `Blk` object to a `MemTypedWriteDataType<Blk>` object for sending the resulting SIMD vector to the `outDataOut` memory data port.
+
+For multi-AFU support, the part of the scheduler process that transforms the `Config` values looks like this:
+```cpp
+            Config conf = this->config.read();
+            SCHEDULE_START_UNROLL: for (unsigned i = 0; i < N; ++i) {
+              Config acc_conf;
+              acc_conf.copy(conf);
+
+              unsigned int chunk = acc_conf.get_n() / N;
+              if ( N == 3) {
+                unsigned int q = (acc_conf.get_n()>>2) + (acc_conf.get_n()>>4);
+                chunk = q + (q>>4) + (q>>8);
+              }
+              if ( i == N-1) {
+                acc_conf.set_n( acc_conf.get_n()-chunk*(N-1));
+              } else {
+                acc_conf.set_n( chunk);
+              }
+              assert( acc_conf.get_n() % 16 == 0);
+              acc_conf.set_aIna( acc_conf.get_aIna() + i*chunk*sizeof(unsigned int));
+              acc_conf.set_aInb( acc_conf.get_aInb() + i*chunk*sizeof(unsigned int));
+              acc_conf.set_aOut( acc_conf.get_aOut() + i*chunk*sizeof(unsigned int));
+              std::cout << "i,n,aIna,aInb,aOut:"
+                << " " << i
+                << "," << acc_conf.get_n()
+                << "," << acc_conf.get_aIna()
+                << "," << acc_conf.get_aInb()
+                << "," << acc_conf.get_aOut()
+                << std::endl;
+
+
+              this->acc_config[i].write(acc_conf);
+              this->acc_start[i] = true;
+            }
+```
+The code guarded by `if ( N == 3) { ... }` is an attempt to approximate division by three without the need for a complete combination divider circuit. The code should also work if `get_n()` is not divisible by `N` as the final chunk size is computed by subtracting `N-1` times the initial chunk size from the original `get_n()` value.
+
 
