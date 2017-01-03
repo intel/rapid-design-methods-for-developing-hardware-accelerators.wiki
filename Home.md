@@ -24,12 +24,19 @@
 1) User Guide for ASE Performance Simulator: [ASE Perf User Guide](ASE-perf)
 
 ## Tutorials ##
+
+- [Memory Copy](Case-Study-Memcpy)
+
 - [Vector Addition](Case-Study-Vectoradd)
+
 - [Multi-threaded Cycle Detection](Case-Study-Multi-threaded-Cycle-Detection)
 
 ## Design Examples ##
+
 - [Page Ranking](Case-Study-PageRank)
+
 - [Sobel Filter](Case-Study-Sobel)
+
 - [Burrows Wheeler Exact Match](Case-Study-BWMatch)
 
 ## Reference Guides ##
