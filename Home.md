@@ -26,10 +26,10 @@
 
 ## Case Studies ##
 
+- [Vector Addition](Case-Study-Vectoradd)
 - [Multi-threaded Cycle Detection](Case-Study-Multi-threaded-Cycle-Detection)
 - [Page Ranking](Case-Study-PageRank)
 - [Sobel Filter](Case-Study-Sobel)
-- [Vector Addition](Case-Study-Vectoradd)
 - [Burrows Wheeler Exact Match](Case-Study-BWMatch)
 
 ## Reference Guides ##
