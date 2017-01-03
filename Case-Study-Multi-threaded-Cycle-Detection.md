@@ -1,5 +1,5 @@
 ##Case Study: Multi-threaded Cycle Detection
-In this example, we should how to hide long latency read responses by multi-threading a computation. We use the example shown in the lab, but modify it so that cycle detection is performed from many different starting pointers (instead of just one.) The algorithm has been attributed to [Floyd](https://en.wikipedia.org/wiki/Cycle_detection).
+In this example, we show how to hide long latency read responses by multi-threading a computation. We use the example shown in the lab, but modify it so that cycle detection is performed from many different starting pointers (instead of just one.) The algorithm has been attributed to [Floyd](https://en.wikipedia.org/wiki/Cycle_detection).
 
 ###Location
 This case study is located in the directory `$HLD_ROOT/tutorials/multi-linkedlist`
@@ -7,7 +7,7 @@ This case study is located in the directory `$HLD_ROOT/tutorials/multi-linkedlis
 ###Testbench
 We generate pointer structures with `2*n` nodes, and perform `m` cycle detection problem instances. The `m` instances are specified using an array of `m` pointers. The results are written into another array (in an arbitrary order) where the least significant bit of the pointer value is set if the pointer is in a cycle.
 
-For convenience in testing, the first `n` nodes are all in cycles of size `1 << logG` (where `logG = 6`), while the second `n` nodes are not is cycles. The starting pointer values are randomly assigned from all `2*n` nodes.
+For convenience in testing, the first `n` nodes are all in a cycle of size `1 << logG` (where `logG = 6`), while the second `n` nodes are not in a cycle. The starting pointer values are randomly assigned from all `2*n` nodes.
 
 
 ###Process Description
