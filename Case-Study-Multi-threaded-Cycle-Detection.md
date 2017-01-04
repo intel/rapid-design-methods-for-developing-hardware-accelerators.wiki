@@ -303,3 +303,44 @@ Here is the mapping of the original software algorithm to the states specified h
 With enough slots, full memory bandwidth can be achieved because instead of idly waiting for the memory system to return responses, we use the same hardware to solve a separate cycle detection instance.
 
 (The custom code for scheduling multi-AFUs is similar to that in the previous tutorials.)
+
+###Queue Sizing Experiments
+There are two queue sizes in this example: the number of slots in the the random single request read port named `__lst_Slots__` and the streaming read port `__inp_Slots__`. The value of `__inp_Slots__` is not likely to be too important because: 1) we take multiple cycles to process a single input value, and 2) there are multiple head pointers per cache line (8 64-bit values.)
+
+So we'll set `__inp_Slots__` to a very high value (say 32) and sweep the other parameter, `__lst_Slots__`.
+Using the bash script:
+```
+#!/bin/bash
+for slots in 16 32 64 96 128 160
+do
+    echo "Compiling ${slots}..."
+    cd acc_build
+    make clean
+    make __lst_Slots__=${slots} __inp_Slots__=32
+    echo "Running ${slots}..."
+    ./acc_test > LOG-${slots}
+    cd -
+done
+```
+We need to parameterize the `Makefile` as well in the `acc_build` subdirectory:
+```
+...
+ifdef __inp_Slots__
+CFLAGS += -D__inp_Slots__=$(__inp_Slots__)
+endif
+
+ifdef __lst_Slots__
+CFLAGS += -D__lst_Slots__=$(__lst_Slots__)
+endif
+...
+```
+
+Performing the design experiment and graphing the results as described [here](Memory-Wrapper-Integration), we see that ~128 slots will achieve maximum bandwidth.
+
+![pict](images/multi-linkedlist-lst-slots.png)
+
+At this point we can determine a appropriate value for `__inp_Slots__` by sweeping its value given a fixed value of 128 for `__lst_Slots__`.
+The graph below shows that 1 is enough to achieve maximum bandwidth. (This will depend on the length of the paths traversed in the various problem instances.)
+
+![pict](images/multi-linkedlist-inp-slots.png)
+
