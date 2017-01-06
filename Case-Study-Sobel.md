@@ -7,8 +7,7 @@ This case study is located in `$HLD_ROOT/design-examples/sobel`.
 
 ###Process Description
 In this example we need to perform SIMD operations on cacheline-sized blocks every cycle if we are going to achieve maximum bandwidth. Since we will be working with different datatypes at different stages of the pipeline, we will take advantage of template parameterization in C++.
-To start, we can use a `dut_params.py` file to specify a skeleton for our SIMD class called `Blk`.
-This will work:
+So instead of defining three user types like this:
 ```python
 #!/usr/bin/env python3
 
@@ -16,19 +15,28 @@ from cog_acctempl import *
 
 dut = DUT("sobel")
 
-dut.add_ut( UserType("Blk",[ArrayField(UnsignedCharField("data"),64)]))
 dut.add_ut( UserType("BlkInp",[ArrayField(UnsignedCharField("data"),64)]))
 dut.add_ut( UserType("BlkOut",[ArrayField(SignedCharField("data"),64)]))
 dut.add_ut( UserType("BlkMid",[ArrayField(SignedShortField("data"),64)]))
 ```
-Since we need to add SIMD operator functions and methods to this classes with different element data types, we will instead just generate one generic usertype and produce the element type specific version by instantiating the generic class.
+we'll generate just one of them, using a more generic name such as `Blk`, using this simple `dut_params.py` skeleton:
+```
+#!/usr/bin/env python3
+
+from cog_acctempl import *
+
+dut = DUT("sobel")
+
+dut.add_ut( UserType("Blk",[ArrayField(UnsignedCharField("data"),64)]))
+```
+Since we need to add SIMD operator functions and methods to these classes, which are identical except for different element data types, we will instead just generate one generic usertype and produce the element type specific version by instantiating the generic class.
 By parameterizing `Blk` with an element type `T` and a block size `N`, we can produce the other types by:
 ```
 typedef Blk<unsigned char,64> BlkInp;
 typedef Blk<short        ,64> BlkMid;
 typedef Blk<char         ,64> BlkOut;
 ```
-Normally we would use this `dut_params.py` and run `$HLD_ROOT/scripts/systemc-gen/gen-all-usertypes.py` (remember to set `PYTHONPATH`) to generate our description for `Blk.h`. However, since we are building a generic class, we will not be need the generator code later so let's remove it from the very beginning. Instead, generate `Blk.h` using:
+Normally we would use this `dut_params.py` and run `$HLD_ROOT/scripts/systemc-gen/gen-all-usertypes.py` (remember to set `PYTHONPATH`) to generate our description for `Blk.h`. However, since we are building a generic class, we will not be needing the cog-based generator code later so let's remove it from the very beginning. Instead, generate `Blk.h` using:
 ```
 cog.py -d -I. -Dty=Blk -I$HLD_ROOT/scripts/systemc-gen/ -o Blk.h $HLD_ROOT/scripts/systemc-gen/Usertype-cog.h
 ```
@@ -160,12 +168,14 @@ public:
 
 #endif
 ```
-Next we add SIMD functions and a zeroing constructor.
+Next we add SIMD functions and an initializing constructor.
 ```cpp
-  Blk() {
-  UNROLL_ZERO:
+  Blk() {} // the default constructor should not initialize the array
+
+  Blk( const T& elem) {
+  UNROLL_INITIALIZE_BLK:
     for( unsigned int i=0; i<N; ++i) {
-      data[i] = 0;
+      data[i] = elem;
     }
   }
 
@@ -190,7 +200,16 @@ Next we add SIMD functions and a zeroing constructor.
 
 The remainder of `dut_params.py` generates the module and process structure as well as the communication channels:
 ```
-...
+#!/usr/bin/env python3
+
+from cog_acctempl import *
+
+dut = DUT("sobel")
+
+dut.add_ut( UserType("BlkInp",[ArrayField(UnsignedCharField("data"),64)]))
+dut.add_ut( UserType("BlkOut",[ArrayField(SignedCharField("data"),64)]))
+dut.add_ut( UserType("BlkMid",[ArrayField(SignedShortField("data"),64)]))
+
 dut.add_rd( TypedRead( "BlkInp", "inp", "__inp_Slots__",  "1<<24", "1"))
 dut.add_wr( TypedWrite("BlkOut","out"))
 
@@ -235,7 +254,38 @@ There are two address generation threads at the top level, one for the `inp` mem
 ![pict](images/sobel-process-graph.png)
 
 ###Custom Code
-Let's start with the third module (`sobel_restrict`) and its single thread (`clip`). This process clips the 16-bit signed values produced by the earlier stages of the pipeline to 8-bit signed values for output. The image is traversed in left-to-right and then top-to-bottom order. Image width must be a multiple of `words_per_blk`. This value, `bpr` (blocks per row,) is specified in the `Config` class. The number of rows, `ni`, in the image is as well. This is accomplished by incrementing `jc` (the blocks in the row) and `ip` (the rows in the images), checking if the end of the row is hit (and then reseting `jc`) and asserting `done` when the complete image has been processed.
+After we generate the usertypes (running `gen-all-usertypes.py`), we will get `BlkInp.h`, `BlkMid.h`, and `BlkOut.h` generated in the usual manner. Simply replace them with an include of `Blk.h` and a declaration the appropriate typedef. If you later regenerate the usertypes, `gen-all-usertypes.py` will use your custom code for these usertypes. (This is because the script will use an existing file [instead of the common template] and because running `cog` on a file without generators will return the same file.) Here are the complete modified files:
+```
+> cat BlkInp.h
+
+#ifndef BlkInp_H_
+#define BlkInp_H_
+
+#include "Blk.h"
+typedef Blk<unsigned char,WORDS_PER_BLK> BlkInp;
+
+#endif
+> cat BlkMid.h
+
+#ifndef BlkMid_H_
+#define BlkMid_H_
+
+#include "Blk.h"
+typedef Blk<short,WORDS_PER_BLK> BlkMid;
+
+#endif
+> cat BlkOut.h
+
+#ifndef BlkOut_H_
+#define BlkOut_H_
+
+#include "Blk.h"
+typedef Blk<char,WORDS_PER_BLK> BlkOut;
+
+#endif
+```
+
+As for the threads, let's start with the third module (`sobel_restrict`) and its single thread (`clip`). This process clips the 16-bit signed values produced by the earlier stages of the pipeline to 8-bit signed values for output. The image is traversed in left-to-right and then top-to-bottom order. Image width must be a multiple of `words_per_blk`. This value, `bpr` (blocks per row,) is specified in the `Config` class. The number of rows, `ni`, in the image is as well. This is accomplished by incrementing `jc` (the blocks in the row) and `ip` (the rows in the images), checking if the end of the row is hit (and then reseting `jc`) and asserting `done` when the complete image has been processed.
 ```cpp
 void clip() {
   outDataOut.reset_put(); // type: MemTypedWriteDataType<BlkOut>
@@ -288,7 +338,7 @@ void clip() {
 }
 ```
 
-Now let's look at the first module (`sobel_frontend`) with the single process (`deltax`). Here we are convolving each line with a five element kernel. Two values from the next block and two values from the previous block are required from correct computation.
+Now let's look at the first module (`sobel_frontend`) with the single process (`deltax`). Here we are convolving each line with a five element kernel. Two values from the next block and two values from the previous block are required from correct computation. The `left` variable stores the previous va
 ```cpp
 void deltax() {
   inpRespIn.reset_get(); // type: MemTypedReadRespType<BlkInp>
@@ -312,85 +362,88 @@ void deltax() {
       UInt16 ni = config.read().get_num_of_rows();
       UInt16 bpr = config.read().get_row_size_in_blks();
 
-    /* this is an annoying thing to add for flow control */
-      if( (do_final || inpRespIn.nb_can_get()) &&
-          ((ip ==0 && jc == 0) || mid0.nb_can_put())) {
+      BlkInp cl;
+      if (!do_final) {
+        cl = inpRespIn.get().data;
+      }
 
-        BlkInp cl;
-        if (!do_final) {
-          MemTypedReadRespType<BlkInp> mem_resp;
-          inpRespIn.nb_get(mem_resp);
-          cl = mem_resp.data;
-        }
+      // combinational
+      BlkInp::ElementType right[bj];
 
-        // combinational
-        BlkInp::ElementType right[bj];
+    UNROLL_INITIAL_RIGHT:
+      for( unsigned int k=0; k<bj; ++k) {
+        right[k] = 0;
+      }
+      if ( do_final) {
+      } else if ( ip == 0 && jc == 0) {
+      } else if ( ip > 0 && jc == 0) {
+      } else {
+      UNROLL_RIGHT_C:
         for( unsigned int k=0; k<bj; ++k) {
-          right[k] = 0;
+          right[k] = cl.data[k];
         }
-        if ( do_final) {
-        } else if ( ip == 0 && jc == 0) {
-        } else if ( ip > 0 && jc == 0) {
-        } else {
-          for( unsigned int k=0; k<bj; ++k) {
-            right[k] = cl.data[k];
-          }
+      }
+
+      if ( ip == 0 && jc == 0) {
+      } else {
+        BlkInp::ElementType buf[bj+words_per_blk+bj];
+
+      UNROLL_BUF_A:
+        for ( unsigned int k=0; k<bj; ++k) {
+          buf[k] = left[k];
         }
-
-        if ( ip == 0 && jc == 0) {
-        } else {
-          BlkInp::ElementType buf[bj+words_per_blk+bj];
-
-          for ( unsigned int k=0; k<bj; ++k) {
-            buf[k] = left[k];
-          }
-          for ( unsigned int k=0; k<words_per_blk; ++k) {
-            buf[bj+k] = lastcl.data[k];
-          }
-
-          for ( unsigned int k=0; k<bj; ++k) {
-            buf[bj+words_per_blk+k] = right[k];
-          }
-
-          BlkMid newlastcl;
-
-          for( unsigned int jj=1; jj<bj+1; ++jj) {
-            for( unsigned int k=0; k<words_per_blk; ++k) {
-              newlastcl.data[k] += (BlkMid::ElementType) buf[bj-jj+k] * kr[0][bj-jj];
-              newlastcl.data[k] += (BlkMid::ElementType) buf[bj+jj+k] * kr[0][bj+jj];
-            }
-          }
-          mid0.nb_put( newlastcl);      
+      UNROLL_BUF_B:
+        for ( unsigned int k=0; k<words_per_blk; ++k) {
+          buf[bj+k] = lastcl.data[k];
+        }
+      UNROLL_BUF_C:
+        for ( unsigned int k=0; k<bj; ++k) {
+          buf[bj+words_per_blk+k] = right[k];
         }
 
-        if ( ip == 0 && jc == 0) {
-          for( unsigned int k=0; k<bj; ++k) {
-            left[k] = 0;
-          }
-        } else if ( ip > 0 && jc == 0) {
-          for( unsigned int k=0; k<bj; ++k) {
-            left[k] = 0;
-          }
-        } else {
-          for( unsigned int k=0; k<bj; ++k) {
-            left[k] = lastcl.data[words_per_blk-bj+k];
+        BlkMid newlastcl(0);
+
+      UNROLL_SUM:
+        for( unsigned int jj=1; jj<bj+1; ++jj) {
+        UNROLL_NEWLASTCL:
+          for( unsigned int k=0; k<words_per_blk; ++k) {
+            newlastcl.data[k] += (BlkMid::ElementType) buf[bj-jj+k] * kr[0][bj-jj];
+            newlastcl.data[k] += (BlkMid::ElementType) buf[bj+jj+k] * kr[0][bj+jj];
           }
         }
+        mid0.put( newlastcl);      
+      }
 
-        lastcl = cl;
+      if ( ip == 0 && jc == 0) {
+      UNROLL_LEFT_A:
+        for( unsigned int k=0; k<bj; ++k) {
+          left[k] = 0;
+        }
+      } else if ( ip > 0 && jc == 0) {
+      UNROLL_LEFT_B:
+        for( unsigned int k=0; k<bj; ++k) {
+          left[k] = 0;
+        }
+      } else {
+      UNROLL_LEFT_C:
+        for( unsigned int k=0; k<bj; ++k) {
+          left[k] = lastcl.data[words_per_blk-bj+k];
+        }
+      }
 
-        if ( do_final) {
-          ip = 0;
+      lastcl = cl;
+
+      if ( do_final) {
+        ip = 0;
+        jc = 0;
+        do_final = 0;
+      } else {
+        ++jc;
+        if ( jc >= bpr) {
           jc = 0;
-          do_final = 0;
-        } else {
-          ++jc;
-          if ( jc >= bpr) {
-            jc = 0;
-            ++ip;
-            if ( ip == ni) {
-              do_final = 1;
-            }
+          ++ip;
+          if ( ip == ni) {
+            do_final = 1;
           }
         }
       }
@@ -439,39 +492,38 @@ void deltay() {
         jc_last = bpr-1;
       }
 
-    /* this is an annoying thing to add for flow control */
-      if ( ((ip != 0 && ip>=ni) || mid0.nb_can_get()) && (ip<bi || mid1.nb_can_put())) {
-
-        if ( ip == 0 || ip < ni) {
-          mid0.nb_get(cl);
-        }
-        if (ip >= ni) {
-          mid1.nb_put( d0[jc]);
-        } else if (ip >= bi) {
-          mid1.nb_put( d0[jc] + cl*kl[4][0]);
-        }
       
-        d0[jc_last] = d0_buf;
-        d0_buf = ((ip<ni) ? cl*kl[3][0] : BlkMid())
-               + ((ip> 0) ? d1[jc]      : BlkMid());
-        d1[jc_last] =  d1_buf;
-        d1_buf = ((ip<ni) ? cl*kl[2][0] : BlkMid())
-               + ((ip> 0) ? d2[jc]      : BlkMid());
-        d2[jc_last] =  d2_buf;
-        d2_buf = ((ip<ni) ? cl*kl[1][0] : BlkMid())
-               + ((ip> 0) ? d3[jc]      : BlkMid());
-        d3[jc_last] = d3_buf;
-        d3_buf = ((ip<ni) ? cl*kl[0][0] : BlkMid());
+      if ( ip == 0 || ip < ni) {
+        cl = mid0.get();
+      }
+      if (ip >= ni) {
+        mid1.put( d0[jc]);
+      } else if (ip >= bi) {
+        mid1.put( d0[jc] + cl*kl[4][0]);
+      }
+      
+      BlkMid z = BlkMid( 0);
 
-        jc_last = jc;
+      d0[jc_last] = d0_buf;
+      d0_buf = ((ip<ni) ? cl*kl[3][0] : z) + ((ip> 0) ? d1[jc] : z);
 
-        ++jc;
-        if ( jc == bpr) {
-          ++ip;
-          jc = 0;
-          if ( ip == ni+bi) {
-            ip = 0;
-          }
+      d1[jc_last] = d1_buf;
+      d1_buf = ((ip<ni) ? cl*kl[2][0] : z) + ((ip> 0) ? d2[jc] : z);
+
+      d2[jc_last] = d2_buf;
+      d2_buf = ((ip<ni) ? cl*kl[1][0] : z) + ((ip> 0) ? d3[jc] : z);
+
+      d3[jc_last] = d3_buf;
+      d3_buf = ((ip<ni) ? cl*kl[0][0] : z);
+
+      jc_last = jc;
+
+      ++jc;
+      if ( jc == bpr) {
+        ++ip;
+        jc = 0;
+        if ( ip == ni+bi) {
+          ip = 0;
         }
       }
 
@@ -479,5 +531,5 @@ void deltay() {
     wait();
   }
 }
-
 ```
+This code uses an anti-dependency style for specifing the pipelined register file accesses.
