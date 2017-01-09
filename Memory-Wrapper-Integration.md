@@ -365,8 +365,6 @@ dut.get_cthread( "inp_fetcher").add_ports( [RdRespPort("inp"),
 dut.get_cthread( "inp_addr_gen").add_ports( [RdReqPort("inp")])
 dut.get_cthread( "out_addr_gen").add_ports( [WrReqPort("out")])
 
-dut.semantic()
-
 if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```

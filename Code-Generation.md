@@ -370,8 +370,6 @@ dut.get_cthread( "inp_fetcher").add_ports( [RdRespPort("inp"),
 dut.get_cthread( "inp_addr_gen").add_ports( [RdReqPort("inp")])
 dut.get_cthread( "out_addr_gen").add_ports( [WrReqPort("out")])
 
-dut.semantic()
-
 if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```
@@ -397,12 +395,16 @@ dut.get_cthread( "out_addr_gen").add_ports( [WrReqPort("out")])
 ```
 we would get the error messages:
 ```
-$ python3 dut_params.py 
+$ python3 dut_params.py
 Traceback (most recent call last):
-  File "dut_params.py", line 24, in <module>
-    dut.semantic()
-  File "/home/smburns/hld_fpga-sysc/scripts/systemc-gen/cog_acctempl.py", line 534, in semantic
-    assert p.nm in self.rd_req_tbl and p.nm in self.rd_resp_tbl, "No req or resp on rd channel " + p.nm
-AssertionError: No req or resp on rd channel inp
+  File "./dut_params.py", line 25, in <module>
+    dut.dump_dot( dut.nm + ".dot")
+  File "/nfs/site/disks/scl.work.59/ppt/smburns/shadow3/hld_fpga-sysc/scripts/systemc-gen/cog_acctempl.py", line 598, in dump_dot
+    for f in self.tlm_fifos:
+  File "/nfs/site/disks/scl.work.59/ppt/smburns/shadow3/hld_fpga-sysc/scripts/systemc-gen/cog_acctempl.py", line 451, in tlm_fifos
+    self.semantic()
+  File "/nfs/site/disks/scl.work.59/ppt/smburns/shadow3/hld_fpga-sysc/scripts/systemc-gen/cog_acctempl.py", line 552, in semantic
+    assert p.nm in self.rd_req_tbl and p.nm in self.rd_resp_tbl, "No req or resp port on rd channel " + p.nm
+AssertionError: No req or resp port on rd channel inp
 ```
 This allows early debugging of connectivity between threads and is recommended for even the simplest of designs.

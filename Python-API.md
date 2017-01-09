@@ -152,8 +152,6 @@ dut.get_cthread( "inp_fetcher").add_ports( [RdRespPort("inp"),
 dut.get_cthread( "inp_addr_gen").add_ports( [RdReqPort("inp")])
 dut.get_cthread( "out_addr_gen").add_ports( [WrReqPort("out")])
 
-dut.semantic()
-
 if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```
@@ -163,8 +161,6 @@ Here are more member variable and methods on the `DUT` class:
 `add_cthread(v)`, `add_cthreads(vs)`, `get_cthreads(nm)` add a get cthreads
 
 `add_storage_fifo(v)`, `add_storage_fifos(vs)` add a storage (internal) fifo to the module
-
-`semantic` runs semantic checks
 
 `dump_dot(fn)` writes a [dot formatted](http://www.graphviz.org/content/dot-language) file describing the interconnect structure of the modules and threads.
 - `fn` - *String* - filename
