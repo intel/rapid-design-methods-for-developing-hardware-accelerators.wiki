@@ -67,8 +67,8 @@ MEM NUM OF WRITE PORTS is 1
 MEM LATENCY is 100 cycles
 656815 nsTB: DONE received
 Results checked. 524288 of 524288 correct.
-Arbiter ARBITER_1 0 was idle (not requestors) for 644 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 644 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 644 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 644 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 519 acc not ready to receive 0 reorder waste 0
  MOCK_MEMORY: Average cycle period = 10ns
@@ -118,8 +118,8 @@ MEM NUM OF WRITE PORTS is 1
 MEM LATENCY is 100 cycles
 656815 nsTB: DONE received
 Results checked. 524288 of 524288 correct.
-Arbiter ARBITER_1 0 was idle (not requestors) for 644 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 644 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 644 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 644 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 519 acc not ready to receive 0 reorder waste 0
  MOCK_MEMORY: Average cycle period = 10ns
@@ -281,22 +281,22 @@ i,nCLs,aInp,aOut: 2,16384,140737331613760,140737335808064
 i,nCLs,aInp,aOut: 3,16384,140737332662336,140737336856640
 165385 nsTB: DONE received
 Results checked. 524288 of 524288 correct.
-ArbiterN au_rd_arbiter 1 was idle (not requestors) for 653 cycles, consumer was not ready for 0 cycles
-ArbiterN au_wr_arbiter 1 was idle (not requestors) for 653 cycles, consumer was not ready for 0 cycles
-Arbiter ARBITER_1 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
+ArbiterN au_rd_arbiter 1 was idle (no requestors) for 653 cycles, consumer was not ready for 0 cycles
+ArbiterN au_wr_arbiter 1 was idle (no requestors) for 653 cycles, consumer was not ready for 0 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 529 acc not ready to receive 0 reorder waste 0
-Arbiter ARBITER_1 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 529 acc not ready to receive 0 reorder waste 0
-Arbiter ARBITER_1 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 529 acc not ready to receive 0 reorder waste 0
-Arbiter ARBITER_1 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
-Arbiter ARBITER_0 0 was idle (not requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_1 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
+Arbiter ARBITER_0 0 was idle (no requestors) for 653 cycles, consumer was not ready for 1 cycles
 ACCIn inp_mem_in_0  was full (all request slots taken) for 1 cycles
 AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 529 acc not ready to receive 0 reorder waste 0
  MOCK_MEMORY: Average cycle period = 10ns
