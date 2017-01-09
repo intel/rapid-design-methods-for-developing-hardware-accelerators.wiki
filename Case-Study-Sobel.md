@@ -56,6 +56,9 @@ class Blk {
 public:
   unsigned char data[64];
 
+  enum { ArrayLength = 64 };
+  typedef unsigned char ElementType;
+
   enum { BitCnt = 512 };
 
   static size_t getBitCnt() {
@@ -122,9 +125,8 @@ class Blk {
 public:
   T data[N];
 
+  enum { ArrayLength = N };
   typedef T ElementType;
-
-  enum { words_per_blk = N };
 
   enum { BitCnt = 8*sizeof(T)*N };
 
@@ -168,7 +170,7 @@ public:
 
 #endif
 ```
-Next we add SIMD functions and an initializing constructor.
+Next we add SIMD functions and an initializing constructor, all inside the class definition of `Blk`:
 ```cpp
   Blk() {} // the default constructor should not initialize the array
 
@@ -242,8 +244,6 @@ dut.get_cthread( "out_addr_gen").add_port( WrReqPort("out"))
 dut.get_cthread( "clip").add_port( WrDataPort("out"))
 dut.get_cthread( "clip").add_port( DequeuePort( "mid1"))
 
-dut.semantic()
-
 if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```
@@ -256,8 +256,6 @@ There are two address generation threads at the top level, one for the `inp` mem
 ###Custom Code
 After we generate the usertypes (running `gen-all-usertypes.py`), we will get `BlkInp.h`, `BlkMid.h`, and `BlkOut.h` generated in the usual manner. Simply replace them with an include of `Blk.h` and a declaration the appropriate typedef. If you later regenerate the usertypes, `gen-all-usertypes.py` will use your custom code for these usertypes. (This is because the script will use an existing file [instead of the common template] and because running `cog` on a file without generators will return the same file.) Here are the complete modified files:
 ```
-> cat BlkInp.h
-
 #ifndef BlkInp_H_
 #define BlkInp_H_
 
@@ -265,8 +263,8 @@ After we generate the usertypes (running `gen-all-usertypes.py`), we will get `B
 typedef Blk<unsigned char,WORDS_PER_BLK> BlkInp;
 
 #endif
-> cat BlkMid.h
-
+```
+```
 #ifndef BlkMid_H_
 #define BlkMid_H_
 
@@ -274,8 +272,8 @@ typedef Blk<unsigned char,WORDS_PER_BLK> BlkInp;
 typedef Blk<short,WORDS_PER_BLK> BlkMid;
 
 #endif
-> cat BlkOut.h
-
+```
+```
 #ifndef BlkOut_H_
 #define BlkOut_H_
 
@@ -302,9 +300,9 @@ void clip() {
 
       Int16 ni = config.read().get_num_of_rows();
       Int16 bpr = config.read().get_row_size_in_blks();
-      const unsigned int words_per_blk = BlkMid::words_per_blk;
-      const BlkOut::ElementType min_rep = -128;
-      const BlkOut::ElementType max_rep =  127;
+      const unsigned int words_per_blk = BlkMid::ArrayLength;
+      const BlkOut::ElementType min_rep = std::numeric_limits<BlkOut::ElementType>::min();
+      const BlkOut::ElementType max_rep = std::numeric_limits<BlkOut::ElementType>::max();
 
       BlkMid icl = mid1.get();
 
@@ -345,7 +343,7 @@ void deltax() {
   mid0.reset_put(); // type: BlkMid
 
   const unsigned int bj = 2;
-  const unsigned int words_per_blk = BlkInp::words_per_blk;
+  const unsigned int words_per_blk = BlkInp::ArrayLength;
   const short kr[1][2*bj+1] = { {1,2,0,-2,-1} };
 
   BlkInp lastcl;
@@ -464,7 +462,7 @@ void deltay() {
   UInt16 jc = 0;
   UInt16 jc_last;
 
-  const unsigned int MAXBPR = 40 * 64 / BlkMid::words_per_blk;
+  const unsigned int MAXBPR = 40 * 64 / BlkMid::ArrayLength;
 
   BlkMid d0[MAXBPR];
   BlkMid d1[MAXBPR];

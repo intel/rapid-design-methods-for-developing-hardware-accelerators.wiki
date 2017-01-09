@@ -29,8 +29,6 @@ dut.get_cthread( "fetcher").add_ports( [RdRespPort("ina"),
                                         RdRespPort("inb"),
                                         WrDataPort("out")])
 
-dut.semantic()
-
 if __name__ == "__main__":
     dut.dump_dot( dut.nm + ".dot")
 ```
