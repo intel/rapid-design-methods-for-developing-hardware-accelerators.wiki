@@ -1,6 +1,6 @@
-#Welcome to the *Rapid Design Methods for Developing Hardware Accelerators* Wiki
+# Welcome to the *Rapid Design Methods for Developing Hardware Accelerators* Wiki
 
-##Design flow from SW to Xeon/FPGA
+## Design flow from SW to Xeon/FPGA
 
 0) Environment Setup: [Setup Instructions](Env-Setup)
 
@@ -20,10 +20,10 @@
 
 8) Running Quartus: [Quartus flow](Quartus-Flow)
 
-##Performance Simulator
+## Performance Simulator
 1) User Guide for ASE Performance Simulator: [ASE Perf User Guide](ASE-perf)
 
-## Tutorials ##
+## Tutorials
 
 - [Memory Copy](Case-Study-Memcpy)
 
@@ -31,7 +31,7 @@
 
 - [Multi-threaded Cycle Detection](Case-Study-Multi-threaded-Cycle-Detection)
 
-## Design Examples ##
+## Design Examples
 
 - [Page Ranking](Case-Study-PageRank)
 
@@ -39,7 +39,7 @@
 
 - [Burrows Wheeler Exact Match](Case-Study-BWMatch)
 
-## Reference Guides ##
+## Reference Guides
 
 1) [Python Interface Spec API](Python-API)
 
