@@ -1,4 +1,4 @@
-#Python Interface Spec API
+# Python Interface Spec API
 
 See [Code Generation section](Code-Generation) for usage guidelines.
 
@@ -21,7 +21,7 @@ dut.add_ut( UserType("CycleExistInfo",[UnsignedIntField("info")]) )
 ```
 
 ## Design Name and Config
-####DUT and design name
+#### DUT and design name
 `DUT` is a class used to define a design. Below are its methods:
 
 `DUT(nm)` constructor that takes a name of the design. Generated files will have this name as prefix. 
@@ -51,8 +51,8 @@ dut.add_ut( UserType("CycleExistInfo",[UnsignedIntField("info")]) )
 `add_extra_config_fields(l)` adds a list of extra fields to the config struct in addition to automatically created fields used for memory ports 
 - `l` - *List of [ArrayField|BitReducedField|UserTypeField|{Unsigned,Signed}{LongLong,Int,Short,Char}Field]*
 
-##Memory Interface Types
-####TypedRead
+## Memory Interface Types
+#### TypedRead
 TypedRead defines a burst read port bundle and a corresponding AccIn load-unit([C++ reference guide](Memory-API)). It can be used for both streaming and random accesses. The responses will arrive in the same order as requests were sent.
 
 **`TypedRead (ty, nm, buf_size_in_cl = "128", max_burst_count = "1<<24", buf_size_in_burst_reqs = None)`**
@@ -63,7 +63,7 @@ TypedRead defines a burst read port bundle and a corresponding AccIn load-unit([
   - `buf_size_in_burst_reqs` - *String* - maximum number of parallel user requests in flight (should be not assigned for random acceses, but can be 1 for streaming applications when you request a large chunk of data but only once)
 
 
-####SingleRead
+#### SingleRead
 SingleRead represents a random access read port and a corresponding AccIn load-unit ([C++ reference guide](Memory-API)). It should be used for random read requests only. The responses may come out of order. The unit may have better performance than the `TypedRead` port for this memory access pattern.
 
 **`SingleRead(ty, tag_ty, nm, buf_size = "128")`**
@@ -74,14 +74,14 @@ SingleRead represents a random access read port and a corresponding AccIn load-u
 
 
 
-####TypedWrite
+#### TypedWrite
 TypedWrite represents a streaming write port and a corresponding store-unit ([C++ reference guide](Memory-API)) 
 
 **`TypedWrite(ty, nm)`**
   - `ty` - *String* - payload type (one of [User Interface Type](#user-interface-types))
   - `nm` - *String* - prefix of the bundle (actual port names will get special suffixes)
   
-##User Interface Types
+## User Interface Types
 `usertypes` is an associative map and it captures information about user C-structs that are used as payloads for the memory interfaces. The key to the map is the alias name of a struct (often real struct name). The value is the UserType object.
 
 
@@ -136,7 +136,7 @@ Represents a user type. Can be used to create an array of structs or to include 
   - `nm` - *String* - name of the field 
   - `ty` - *String* - name of the struct
 
-##Advanced Features
+## Advanced Features
 Sample of more advanced interface specs in Python:
 
 ```python
@@ -201,7 +201,7 @@ The channel interconnection structure is specified using this classs.
 
 Instead of assigning the ports in the constructor, you can alternatively use the methods `add_port( p)` and `add_ports( ps)` to attach ports to threads where `p` is a single *Port* object and `ps` is a list of *Port* objects.
 
-##Internal Hierarchy
+## Internal Hierarchy
 We can also group the threads into internal modules (currently one-level) to allow easier experimentation with backend-flows.
 
 To the `DUT` class we have
