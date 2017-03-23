@@ -66,7 +66,7 @@ allocate_prototype_memory /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_
 
 # Recommended Cycle-Accurate Coding Style
 HLS tools provide automatic pipelining capabilities. However, not any code can be automatically pipelined. Sometimes, user will have to partition design into pipeline stages explicitly in the code. Here, we provide the coding style that is compact and easy to read. The style is generally called anti-dependency style.
-We will use the simple code below as an example that we will rewrite in the anti-dependency style. Note this particular code will have not issues being pipelined by the HLS too.
+We will use the simple code below as an example that we will rewrite in the anti-dependency style. Note this particular code will have not issues being pipelined by the HLS tool.
 
 ```cpp
 
@@ -101,3 +101,22 @@ while(1) {
 ```
 
 # Floating Point IP (or other FPGA IP) Support
+In order to use floating point or any other FPGA IP provided by QSys in the HLS flow, one has to refer to the RTL IP flow of C-to-Silicon tool. Here, we will provide some details on how to integrate a QSys-generated floating point arithmetic IP into a loop being automatically pipelined with the HLS tool. The loop being pipelined has stalling loops that in SystemC are represented by blocking put or get iterations on the interfaces. Here's an example of a loop that we would like to automatically pipeline in HLS and use QSys IP:
+
+```cpp
+float A, B;
+float O;
+while(1) {
+  data_read = false;
+  if (a_in.nb_can_get() && b_in.nb_can_get()) {
+    data_read = true;
+    a_in.nb_get(A)
+    b_in.nb_get(B)
+    O = A*B;
+  }
+  // pipe stages be inserted here
+HLS_EXPAND_HER: wait();
+  if (data_read) {
+    out.put(O);// blocking put - has a stalling loop
+  }
+}
