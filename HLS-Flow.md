@@ -1,11 +1,11 @@
 
 
-#How to get the tool
+# How to get the tool
 You will need Cadence&reg; C-to-Silicon Compiler tool version 14.2 and a Cadence Stratus&trade; HLS license.
 For academic users, start at [Cadence University software program](https://www.cadence.com/content/cadence-www/global/en_US/home/services/cadence-academic-network/university-software-program.html) for license requests. Any Cadence University program member who has updated their licenses this year should automatically have Stratus&trade; HLS licenses. Others can request Stratus&trade; HLS to be added to their licenses.
 To download the tool go to [Cadence Downloads Page](https://downloads.cadence.com/ESDWeb/ReleaseDetail.eo?methodToCall=viewReleaseDetail&platform=LINUX&releaseName=CTOS142)
 
-#High-Level Synthesis Flow
+# High-Level Synthesis Flow
 Please refer to the User Guide of C-to-Silicon Compiler on how to use the tool. Here we provide instructions that are specific to design components and examples that come with this package and some tips.
 
 We synthesize module *_acc, e.g. memcpy_acc. This module has the interface that will let us plug in the generated RTL into the rest of the RTL as is. In addition, the RTL integration flow supports the multi_acc_template with several combinations of read/write ports (RD-WR: 2-1, 2-2, 4-1, 4-4).
