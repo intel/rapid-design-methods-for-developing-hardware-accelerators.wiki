@@ -64,7 +64,7 @@ allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_ac
 allocate_prototype_memory /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_mem_in_response_data_array_data_words
 ```
 
-# Recommended Cycle-Accurate Coding Style
+# Recommended SystemC Coding Style For Cycle-Accurate Design
 HLS tools provide automatic pipelining capabilities. However, not any code can be automatically pipelined. Sometimes, user will have to partition design into pipeline stages explicitly in the code. Here, we provide the coding style that is compact and easy to read. The style is generally called anti-dependency style.
 We will use the simple code below as an example that we will rewrite in the anti-dependency style. Note this particular code will have not issues being pipelined by the HLS tool.
 
