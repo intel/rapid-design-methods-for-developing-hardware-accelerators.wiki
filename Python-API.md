@@ -2,7 +2,7 @@
 
 See [Code Generation section](Code-Generation) for usage guidelines.
 
-##Basic Features
+## Basic Features
 Sample of a basic interface spec in Python:
 
 ```python

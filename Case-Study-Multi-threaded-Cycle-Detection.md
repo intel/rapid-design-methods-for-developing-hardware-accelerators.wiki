@@ -1,16 +1,16 @@
-##Case Study: Multi-threaded Cycle Detection
+## Case Study: Multi-threaded Cycle Detection
 In this example, we show how to hide long latency read responses by multi-threading a computation. We use the example shown in the lab, but modify it so that cycle detection is performed from many different starting pointers (instead of just one.) The algorithm has been attributed to [Floyd](https://en.wikipedia.org/wiki/Cycle_detection).
 
-###Location
+### Location
 This case study is located in the directory `$HLD_ROOT/tutorials/multi-linkedlist`
 
-###Testbench
+### Testbench
 We generate pointer structures with `2*n` nodes, and perform `m` cycle detection problem instances. The `m` instances are specified using an array of `m` pointers. The results are written into another array (in an arbitrary order) where the least significant bit of the pointer value is set if the pointer is in a cycle.
 
 For convenience in testing, the first `n` nodes are all in a cycle of size `1 << logG` (where `logG = 6`), while the second `n` nodes are not in a cycle. The starting pointer values are randomly assigned from all `2*n` nodes.
 
 
-###Process Description
+### Process Description
 We use this `dut_params.py` file:
 ```python
 #!/usr/bin/env python3
@@ -45,10 +45,10 @@ There are two user types: `HeadPtr` holds a pointer to objects of type `Node` an
 
 We use the memory type `SingleRead` which requires a second class name corresponding to tag data sent along with the address to request a memory read. This tag data will be returned along with the corresponding read response. That class does not need marshalling code so we define it manually (with using the cog template system.)
 
-###Process Diagram
+### Process Diagram
 ![pict](images/multi-linkedlist-process-graph.png)
 
-###Custom Code
+### Custom Code
 For this example, we will change the actual generator code for `Config.h`.
 We do this to avoid generating the unnecessary base pointer of the `lst` memory port. Initial generation of `Config.h` produces:
 ```cpp
@@ -304,7 +304,7 @@ With enough slots, full memory bandwidth can be achieved because instead of idly
 
 (The custom code for scheduling multi-AFUs is similar to that in the previous tutorials.)
 
-###Queue Sizing Experiments
+### Queue Sizing Experiments
 There are two queue sizes in this example: the number of slots in the the random single request read port named `__lst_Slots__` and the streaming read port `__inp_Slots__`. The value of `__inp_Slots__` is not likely to be too important because: 1) we take multiple cycles to process a single input value, and 2) there are multiple head pointers per cache line (8 64-bit values.)
 
 So we'll set `__inp_Slots__` to a very high value (say 32) and sweep the other parameter, `__lst_Slots__`.

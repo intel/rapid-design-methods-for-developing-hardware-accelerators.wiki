@@ -1,6 +1,6 @@
-##Case Study: Memory Copy
+## Case Study: Memory Copy
 
-###Location
+### Location
 This case study is located in `$HLD_ROOT/tutorials/memcpy`
 
 This tutorial is explained in detail on the following wiki pages:

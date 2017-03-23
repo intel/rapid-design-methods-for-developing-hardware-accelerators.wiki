@@ -1,4 +1,4 @@
-#Memory Wrapper Integration And Testing#
+# Memory Wrapper Integration And Testing#
 
 In the collateral generation stage two files were generated ("memcpy" prefix comes from design-under-test name):
 
@@ -138,7 +138,7 @@ AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 519 acc not read
 [  PASSED  ] 1 test.
 ```
 
-##Testbench parameters##
+## Testbench parameters
 
 `memcpy_acc_tb.h` instantiates a testbench template that takes several parameters. Most of the parameters are for the mock memory simulator that is embedded in the testbench.
 
@@ -322,7 +322,7 @@ AccIn inp_mem_in_0 stats (idle now):  no outstanding requests = 529 acc not read
 ```
 The simulator says the 4 AU version finished in 165385 ns, while the 1 AU version finished in 656815 ns, a ratio of 1 to ~3.97.
 
-##Experimentally Determine Response Queue Size
+## Experimentally Determine Response Queue Size
 Queue sizing can be performed experimentally by SystemC simulations on models with different parameters.
 By passing parameters from the `make` command line to the SystemC code, we can conveniently compile and run different scenerios. Let's add this code to the `Makefile`:
 ```

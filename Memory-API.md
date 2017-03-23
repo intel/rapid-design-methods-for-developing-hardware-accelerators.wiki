@@ -1,4 +1,4 @@
-#Kernel Memory Interface
+# Kernel Memory Interface
 We offer various memory controller components (various load-store units, arbiters, and a cache) to facilitate communication with the main memory. We suggest splitting the accelerator unit into the computational kernel and the memory network as shown [here](Code-Generation). We provide high-level interfaces to memory in the compute kernel via fifo-like ports. The ports take a certain payload type that carries information such as an address of memory to access, burst count, tags. We strongly recommend using the Python API to facilitate creation of memory ports and automatic generation of code for kernel integration with memory subsystem.
 
 ```cpp
@@ -20,7 +20,7 @@ Here's an example how the ports can be used in a kernel code:
 ```
 We provide several memory interface types, each of them provide a specialized memory controller that is optimized for a particular memory access type. For example, the memory components are differently optimized for streaming access vs. random access. There are memory only-read ports, only-write ports and a read/write port. Most memory interfaces come in port bundles, e.g. for read port in example above, one request and one response ports are used. 
 
-##Memory Read Port Bundles
+## Memory Read Port Bundles
 1. **Streaming Read Port Bundle.** The interface can be used for both streaming and random read access to memory. 
    ```cpp
  ga::tlm_fifo_out<MemTypedReadReqType<USER_TYPE> > req_out; 
@@ -52,7 +52,7 @@ We provide several memory interface types, each of them provide a specialized me
 
    *Note: if the application requires both read and write accesses to the same location (or cacheline) in memory, then the read/write interface should be used instead because the order between read and write requests cannot be guaranteed using this interface*
 
-##Memory Write Port Bundles
+## Memory Write Port Bundles
 1. **Streaming Write Port Bundle.** This write interface is used for streaming writes to memory. It comes as a two output port bundle. 
 
    ```cpp
@@ -75,7 +75,7 @@ We provide several memory interface types, each of them provide a specialized me
 
 	*Note: if the application requires both read and write accesses to the same location (or cacheline) in memory, then the read/write interface should be used instead because the order between read and write requests cannot be guaranteed using this interface*
 
-##Memory Read/Write Port Bundle
+## Memory Read/Write Port Bundle
 1. **Random Read/Write Port Bundle.** This is the memory interface that can support read and write that occur to the same cache line or the same address during execution. It also supports partial writes to the cacheline.
 
    ```cpp
@@ -84,7 +84,7 @@ We provide several memory interface types, each of them provide a specialized me
   ga::tlm_fifo_in<MemSingleWriteReqType<T,UTAG> > wr_req_in;
   ```
 
-#Load Store Units Declaration and Parameters
+# Load Store Units Declaration and Parameters
 Load-store units are SystemC modules that service the high-level API to access main memory for your kernel described above. These modules will be connected to the corresponding memory port bundles at the integration stage. One application can use multiple ports and different ports may have different internal parameters that will affect performance, area and power of the accelerator. Below, we provide a list of load/store units and their parameters that the user will have to select. 
 
 1. **Streaming Access Load Unit** (used to service Streaming Read Port Bundle):

@@ -1,7 +1,7 @@
-##Case Study: Sobel Filter
+## Case Study: Sobel Filter
 
-###Location
+### Location
 This case study is located in `$HLD_ROOT/design-examples/pagerank`.
 
-###Process Diagram
+### Process Diagram
 ![pict](images/pagerank-process-graph.png)

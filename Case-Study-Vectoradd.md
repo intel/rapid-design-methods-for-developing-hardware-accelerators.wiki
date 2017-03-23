@@ -1,9 +1,9 @@
-##Case Study: Vector Add
+## Case Study: Vector Add
 
-###Location
+### Location
 This case study is located in `$HLD_ROOT/tutorials/vectoradd`
 
-###Process Description
+### Process Description
 The `dut_params.py` description is straightforward for this example:
 ```
 #!/usr/bin/env python3
@@ -42,10 +42,10 @@ The `Config` block needs just one extra parameter besides the memory address poi
 The remaining specification defines three address generation threads and one main compute thread called `fetcher`.
 All memory request operations are performed by the address generation threads. The compute thread just needs to receive `Blk` objects from two `RdRespPort` sources, combine them together by adding their elements, and then sending the result to the `WrDataPort` target.
 
-###Process Diagram
+### Process Diagram
 ![pict](images/vectoradd-process-graph.png)
 
-###Custom Code
+### Custom Code
 We specify `__inp_Slots__` at the beginning of `vectoradd_hls.h`:
 ```cpp
 ...

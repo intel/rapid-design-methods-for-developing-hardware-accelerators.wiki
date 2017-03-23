@@ -1,4 +1,4 @@
-#Modifying the Initial SystemC Kernel Code
+# Modifying the Initial SystemC Kernel Code
 
 This code is automatically generated:
 ```cpp
@@ -401,7 +401,7 @@ Similar code is used for the `out` address request thread.
   }
 ```
 
-#Running your first SystemC Kernel Code Simulation
+# Running your first SystemC Kernel Code Simulation
 We can now link the software driver code from our earlier [page](Software-Only) together with our kernel implementation.
 Here are the first few lines of the driver code again:
 ```cpp

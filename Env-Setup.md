@@ -1,4 +1,4 @@
-##Environment setup##
+## Environment setup
 We will need Python 3.x.x. The performance simulator requires GCC of version 4.8.2 or later. Our methodology relies on [COG](http://nedbatchelder.com/code/cog/), [SystemC](http://accellera.org/downloads/standards/systemc) and [Google Test](https://github.com/google/googletest). We will install these packages in the steps below. (See how to request access to the HLS tool in HLS section of the manual).
 
 Here are the steps we recommend:

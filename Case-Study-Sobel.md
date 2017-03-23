@@ -1,11 +1,11 @@
-##Case Study: Sobel Filter
+## Case Study: Sobel Filter
 
 This design example shows how to build a line buffer filter that works at the full bandwidth the memory system can provide. The filter itself is separable, allowing the computation to be split into three pipelined stage: first the horizontal kernel, then the vertical filter, and finally clipping.
 
-###Location
+### Location
 This case study is located in `$HLD_ROOT/design-examples/sobel`.
 
-###Process Description
+### Process Description
 In this example we need to perform SIMD operations on cacheline-sized blocks every cycle if we are going to achieve maximum bandwidth. Since we will be working with different datatypes at different stages of the pipeline, we will take advantage of template parameterization in C++.
 So instead of defining three user types like this:
 ```python
@@ -250,10 +250,10 @@ if __name__ == "__main__":
 There are two address generation threads at the top level, one for the `inp` memory read interface and one for the `out` memory write interace. There are then three *modules* defining the processing pipeline. Each module (separately compilable in CtoS and Quartus) contains exactly one thread. There are also two internal fifos (`mid0` and `mid1`) defined at the top-level to specify the connectivity.
 
 
-###Process Diagram
+### Process Diagram
 ![pict](images/sobel-process-graph.png)
 
-###Custom Code
+### Custom Code
 After we generate the usertypes (running `gen-all-usertypes.py`), we will get `BlkInp.h`, `BlkMid.h`, and `BlkOut.h` generated in the usual manner. Simply replace them with an include of `Blk.h` and a declaration the appropriate typedef. If you later regenerate the usertypes, `gen-all-usertypes.py` will use your custom code for these usertypes. (This is because the script will use an existing file [instead of the common template] and because running `cog` on a file without generators will return the same file.) Here are the complete modified files:
 ```
 #ifndef BlkInp_H_

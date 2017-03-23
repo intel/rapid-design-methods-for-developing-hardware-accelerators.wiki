@@ -1,4 +1,4 @@
-#Quartus Flow
+# Quartus Flow
 
 * Copy `$HLD_ROOT/rtl/5.0.3/par/bdw_hld_top.qsf.sample` to your Quartus directory and rename it to `bdw_hld_top.qsf`
 * Edit `bdw_hld_top.qsf` to set necessary variables

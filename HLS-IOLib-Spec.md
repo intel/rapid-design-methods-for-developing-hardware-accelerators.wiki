@@ -26,7 +26,7 @@ SC_MODULE(dut) {
 }
 ```
 
-###`ga::tlm_fifo_in<PAYLOAD>`
+### `ga::tlm_fifo_in<PAYLOAD>`
 Module input port with a payload type PAYLOAD. It implements the following interfaces:
 
 Method | Description 
@@ -40,7 +40,7 @@ Method | Description
 `void reset_get()` | Reset method that must be called in the reset section of a process where this input port is used
 `void clk_rst(CLK_T clk, RST_T rst)` | Clock and reset binding method. It must be called in the constructor of a module where the input ports is used. `clk` and `rst` are module clock and reset inputs
 
-###`ga::tlm_fifo_out<PAYLOAD>`
+### `ga::tlm_fifo_out<PAYLOAD>`
 Module output port with a payload type PAYLOAD. It implements the following interfaces:
 
 Method | Description 
@@ -53,7 +53,7 @@ Method | Description
 `void reset_put()` | Reset method that must be called in the reset section of a process where this input port is used
 `void clk_rst(CLK_T clk, RST_T rst)` | Clock and reset binding method. It must be called in the constructor of a module where the input ports is used. `clk` and `rst` are module clock and reset inputs
 
-###`ga::tlm_fifo_hier_in<PAYLOAD>`
+### `ga::tlm_fifo_hier_in<PAYLOAD>`
 Module hierarchical input is used in hierarchical designs when one module instantiates another module and an input of the inner module has to be connected to a hierarchical input of the outer module (as opposed to tlm_fifo_out).
 
 Method | Description 
@@ -61,7 +61,7 @@ Method | Description
 `tlm_fifo_hier_in()` | Empty constructor
 `tlm_fifo_hier_in(const char *name)` | Constructor with name
 
-###`ga::tlm_fifo_hier_out<PAYLOAD>`
+### `ga::tlm_fifo_hier_out<PAYLOAD>`
 Module hierarchical output is used in hierarchical designs when one module instantiates another module and an output of the inner module has to be connected to a hierarchical output of the outer module (as opposed to tlm_fifo_out).
 
 Method | Description 
@@ -69,8 +69,8 @@ Method | Description
 `tlm_fifo_hier_out()` | Empty constructor
 `tlm_fifo_hier_out(const char *name)` | Constructor with name
 
-##Inter-module channel
-###`ga::tlm_fifo<typename PAYLOAD, unsigned int SIZE=2>`
+## Inter-module channel
+### `ga::tlm_fifo<typename PAYLOAD, unsigned int SIZE=2>`
 If top module instantiates two inner modules, to connect an input of one inner module to an output of the other inner module, use `tlm_fifo` channel. Note: even though there is a SIZE parameter it is only affecting TLM implementation and the value of 2 is a default value. In synthesis this FIFO will translate into three component signal, valid/ready/data with no storage.
 
 Method | Description 
@@ -78,8 +78,8 @@ Method | Description
 `tlm_fifo()` | Empty constructor
 `tlm_fifo(const char *name)` | Constructor with name
 
-##Inter-process FIFO
-###`ga::ga_storage_fifo<typename PAYLOAD, unsigned int SIZE=2>`
+## Inter-process FIFO
+### `ga::ga_storage_fifo<typename PAYLOAD, unsigned int SIZE=2>`
 This is a FIFO used to communicate between two processes of one module. It is implemented as a hardware FIFO with a circular buffer and read/write pointers. Parameter SIZE specified the depth of the FIFO. FIFO support multiple puts and gets in the same cycle
 
 Method | Description 

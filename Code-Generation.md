@@ -1,4 +1,4 @@
-#Accelerator Structure and SystemC Code Generation
+# Accelerator Structure and SystemC Code Generation
 The proposed accelerator structure is shown in the figure below.
 
 <img src="images/AccHierDiag.png" alt="Accelerator Structure" width="600">
@@ -322,7 +322,7 @@ public:
 
 Address calculation methods are provided as well. These should be compatible with the basic version of this class we generated in the [software only section](Software-Only).
 
-##Generating the Code
+## Generating the Code
 
 In addition to the user types and the `Config` type descriptions, more code can be generated from this simple information, including;
 - a starting [template](Kernel-Development) for the accelerator's SystemC kernel complete with memory interface declarations and SC_MODULE boilerplate,

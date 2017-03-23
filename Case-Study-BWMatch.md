@@ -1,12 +1,12 @@
-#Case Study: Burrows Wheeler Exact Matching
+# Case Study: Burrows Wheeler Exact Matching
 
-##Location
+## Location
 This case study is located in the directory `$HLD_ROOT/design-examples/bwmatch`
 
-##Algorithm
+## Algorithm
 A multi-threaded implementation of FM-indexing. Precomputed ranges from sequence suffixs of up to 8 base pairs can be loading into block RAM to seed the computation.
 
-##Implementation
+## Implementation
 
 Here is a process diagram:
 
