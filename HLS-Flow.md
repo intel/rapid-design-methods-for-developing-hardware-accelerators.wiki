@@ -64,4 +64,40 @@ allocate_builtin_ram /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_ac
 allocate_prototype_memory /designs/memcpy_acc/modules/memcpy_acc/arrays/inp_mem_in_acc_mem_in_response_data_array_data_words
 ```
 
+# Recommended Cycle-Accurate Coding Style
+HLS tools provide automatic pipelining capabilities. However, not any code can be automatically pipelined. Sometimes, user will have to partition design into pipeline stages explicitly in the code. Here, we provide the coding style that is compact and easy to read. The style is generally called anti-dependency style.
+We will use the simple code below as an example that we will rewrite in the anti-dependency style. Note this particular code will have not issues being pipelined by the HLS too.
 
+```cpp
+
+while (1) {
+  a = a_in.get();
+  b = b_in.get();
+  out.put((a+b)*C); /*C is a config input for example*/
+  wait();
+}
+```
+Suppose, we would like to split computation into two stages where 'add' (a+b) is done in the first stage and 'multiply' (sum*C) in the second stage. The idea of the anti-dependency style is that the stages are coded in the reverse order allowing use of regular C variables as opposed to sc_signals (that would represent pipeline registers explicitly). 'valid_sum' and 'sum' are two variable used to communicate between pipeline stages. The back-pressure control will be handled by the HLS tool automatically.
+
+```cpp
+bool valid_sum = false;
+int sum;
+while(1) {
+  // stage 2
+  if (valid_sum) {
+     valid_sum = !out.nb_put(sum*C); // invalidate if used 
+  }
+
+ // stage 1
+ if (!valid_sum) {
+        got_a = a_in.nb_get(a);
+        got_b = b_in.nb_ get(b);
+       valid_sum = got_a && got_b;
+        if (valid_sum)   // you don’t need this condition necessarily, but maybe it is better powerwise
+             sum = a+b;
+  }
+  wait();
+}
+```
+
+# Floating Point IP (or other FPGA IP) Support
