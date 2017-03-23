@@ -162,7 +162,7 @@ public:
 
 #endif
 ```
-
+Then, modify your original code to use MyFloatIP class instead of float. That may in turn require changing data types other objects like ports carrying float point data, etc.
 ```cpp
 MyFloatIP A, B;
 MyFloatIP O;
@@ -182,3 +182,60 @@ HLS_EXPAND_HER: wait();
 }
 ```
 
+Finally, in the HLS tool, in order to use RTL IP flow, in addition to the verilog wrapper created in step 1, we will need an xml-file describing the IP. Here's an example of such an xml file for our example:
+
+```xml
+<?xml version="1.0"?>
+<ctos_ip_definitions>
+
+<rtl_ip_def>
+<name>alt_fp_mult_ctos</name>
+<rtl_filename>ip_rtl_wrapper.v</rtl_filename>
+<rtl_language>verilog</rtl_language>
+<rtl_type>pipelined</rtl_type>
+<pipeline_depth>3</pipeline_depth>
+<ports>
+  <clock_port>
+    <name>clk</name>
+    <active_edge>rise</active_edge>
+  </clock_port>
+
+  <reset_port>
+    <name>areset</name>
+    <type>asynch</type>
+    <active_level>low</active_level>
+  </reset_port>
+
+  <input_port>
+    <name>a_val</name>
+    <width>32</width>
+  </input_port>
+
+  <input_port>
+    <name>b_val</name>
+    <width>32</width>
+  </input_port>
+
+  <output_port>
+    <name>mul_val_out</name>
+    <width>32</width>
+  </output_port>
+
+  <valid_in_port>
+    <name>valid_in</name>
+  </valid_in_port>
+  
+  <valid_out_port>
+    <name>valid_out</name>
+  </valid_out_port>
+
+  <stall_port>
+    <name>stall</name>
+  </stall_port>
+
+</ports>
+</rtl_ip_def>
+
+</ctos_ip_definitions>
+
+``` 
