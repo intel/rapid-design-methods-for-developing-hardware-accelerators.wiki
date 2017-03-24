@@ -1,4 +1,4 @@
-# Memory Wrapper Integration And Testing#
+# Memory Wrapper Integration And Testing
 
 In the collateral generation stage two files were generated ("memcpy" prefix comes from design-under-test name):
 
