@@ -5,6 +5,8 @@ Here are the steps we recommend:
 
 1) (you may skip this if you have root access to install new packages for your current Python installation) Using your Python installation, create a new Python environment, e.g.
    `pyvenv COG_ENV_DIR`
+or for python versions 3.6 and higher: 
+   `python3 -m venv COG_ENV_DIR`
 
    This will create COG_ENV_DIR, where a local python installation area will reside. Activate the new Python environment (you need to do this every time you are in a new shell and you want to run cog)
    `source COG_ENV_DIR/bin/activate.csh`
