@@ -92,7 +92,7 @@ while(1) {
  if (!valid_sum) {
         got_a = a_in.nb_get(a);
         got_b = b_in.nb_ get(b);
-       valid_sum = got_a && got_b;
+        valid_sum = got_a && got_b;
         if (valid_sum)   // you don’t need this condition necessarily, but maybe it is better powerwise
              sum = a+b;
   }
