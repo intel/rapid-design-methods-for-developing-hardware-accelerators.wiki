@@ -84,7 +84,7 @@ bool valid_sum = false;
 int sum;
 while(1) {
   // stage 2
-  if (valid_sum) {
+  if (valid_sum && out.nb_can_put()) {
      valid_sum = !out.nb_put(sum*C); // invalidate if used 
   }
 
