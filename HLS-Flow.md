@@ -27,7 +27,7 @@ set_attr design_dir "" /designs/memcpy_acc
 set_attr auto_write_models true /designs/memcpy_acc 
 define_sim_config -model_dir ./model  /designs/memcpy_acc 
 set_attr source_files ../memcpy_hls.h /designs/memcpy_acc 
-set_attr compile_flags "-w -I../../common -I../../accio -I../../acctempl -DUSE_HLS -D__SYNTHESIS__ -DUSE_CTOS" /designs/memcpy_acc 
+set_attr compile_flags "-w -I../../../../common -I../../../../accio -I../../../../acctempl -DUSE_HLS -D__SYNTHESIS__ -DUSE_CTOS" /designs/memcpy_acc 
 set_attr top_module_path memcpy_acc /designs/memcpy_acc 
 set_attr build_flat true /designs/memcpy_acc 
 set_attr prototype_memory_launch_delay 200 /designs/memcpy_acc 
