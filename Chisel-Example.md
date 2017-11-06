@@ -132,6 +132,6 @@ The next part is how we connect the memory side ports of the load/store units to
 ```
 
 The top part of this block of code is responsible for getting data from a load unit to the vector add kernel (the one that extends the SDFActor). We use TypeRepacker to convert a stream of cachelines to the vector of values that the kernel expects. There are two versions of the code to do that: one is using a DelayModel companion object and the other does not. The DelayModel is an module that mimics latency and initiation interval for any combinational block. Again, this is useful in early performance modeling and exploration. 10 and 2 correspond to the latency and initiation interval respectively.
-Another new companion object used in both of these lines is DecoupledStage. This is an easy way to register valid and data of any output of DecoupledIO type. We also provide MooreStage that also registers the ready signal. Note that the MooreStage requires an extra register on the datapath that is has area overhead compared to the DecoupledStage. 
+Another new companion object used in both of these lines is DecoupledStage. This is an easy way to register valid and data of any output of DecoupledIO type. We also provide MooreStage that also registers the ready signal. Note that the MooreStage requires an extra register on the datapath and thus has area overhead compared to the DecoupledStage. 
 
 The last three lines just connect request ports of load/store units to the primary IOs of the VecAddNoConfig module.
