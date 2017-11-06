@@ -9,18 +9,18 @@ We provide an alternative to SystemC-based hardware creation flow which is Chise
 
 ### Load/store units
 AccIn can be used to support multiple cacheline-level read burst requests to memory. They handle buffering for outstanding requests and provide in-order responses to accelerator.
-Ports with types ```AccMemBurstRdReq```, ```AccMemRdResp``` are to be used on accelerator side (see AccioTypes for details)
+Ports with types ```AccMemBurstRdReq```, ```AccMemRdResp``` are to be used on accelerator side.
 Ports with types ```MemRdReq```, ```MemRdResp``` are used on the memory side (see AccioTypes for details)
 
 AccUserIn can be used to requests user objects (of type different than the cacheline). It supports parallel user data in responses. So one can use it to create a load unit to request, for example, 16 pixels (assuming Pixel is a user class) per response, by instantiating:
 
 ```new AccUserIn(new Pixel, 16, BUF_SIZE)```
 
-Ports with types ```AccMemBurstRdReq```, ```AccMemUserRdResp``` are to be used on accelerator side (see AccioTypes for details)
+Ports with types ```AccMemBurstRdReq```, ```AccMemUserRdResp``` are to be used on accelerator side.
 Ports with types ```MemRdReq```, ```MemRdResp``` are used on the memory side (see AccioTypes for details)
 
 AccOut is used to send cache-line based write requests to memory
-Ports with types ```AccMemBurstWrReq```, ```AccMemBurstWrData``` are to be used on accelerator side (see AccioTypes for details)
+Ports with types ```AccMemBurstWrReq```, ```AccMemBurstWrData``` are to be used on accelerator side.
 Ports with types ```MemWrReq```, ```MemWrResp``` are used on the memory side (see AccioTypes for details)
 
 
