@@ -21,7 +21,7 @@
 8) Running Quartus: [Quartus flow](Quartus-Flow)
 
 ## Chisel-based Hardware design (beta)
-1) [Example](Example)
+1) [Example](Chisel-Example)
 
 ## Performance Simulator
 1) User Guide for ASE Performance Simulator: [ASE Perf User Guide](ASE-perf)
