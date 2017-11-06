@@ -24,7 +24,7 @@ Ports with types ```AccMemBurstWrReq```, ```AccMemBurstWrData``` are to be used 
 Ports with types ```MemWrReq```, ```MemWrResp``` are used on the memory side (see AccioTypes for details)
 
 
-## Memory arbiter
+### Memory arbiter
 Provides arbitration between multiple load (ReadMemoryArbiter) or store units (WriteMemoryArbiter) as well as steering of responses. It modifies the tag to append the load/store unit unique id and use it to steer responses.
 
 ### TypeRepacker
@@ -37,7 +37,7 @@ va.io.in1 <> TypeRepacker(accin1.io.acc_out, to = va.io.in1.bits)
 
 This connects the output acc_out of a load-unit accin1 to the typerepacker that converts it to type of va.io.in1.bits and returns the output of corresponding type that can be connected directly to an accelerator input. 
 
-##SDFActor
+###SDFActor
 This is an abstraction that implements a static data flow actor. It supports variable number of inputs and outputs, all of which are DecoupledIO (valid/ready/data triples). It fires when all inputs are valid and all outputs are ready and evaluates an arbitrary user function ```func```. In case if the ```func``` is not implemented, only tokens will be sent (data being "don't care"). This may be useful for early performance modeling and analysis.
 
 ## VectorAdd
