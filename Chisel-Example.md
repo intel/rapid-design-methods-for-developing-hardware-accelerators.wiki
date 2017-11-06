@@ -25,7 +25,7 @@ Ports with types ```MemWrReq```, ```MemWrResp``` are used on the memory side (se
 
 
 ### Memory arbiter
-Provides arbitration between multiple load (ReadMemoryArbiter) or store units (WriteMemoryArbiter) as well as steering of responses. It modifies the tag to append the load/store unit unique id and use it to steer responses.
+Provides a round-robin arbitration between multiple load (ReadMemoryArbiter) or store units (WriteMemoryArbiter) as well as steering of responses. It modifies the tag to append the load/store unit unique id and use it to steer responses.
 
 ### TypeRepacker
 A generic component used to convert data of one type to data of another type while data is streaming through it. 
