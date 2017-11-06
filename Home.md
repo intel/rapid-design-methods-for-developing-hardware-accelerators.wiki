@@ -20,7 +20,7 @@
 
 8) Running Quartus: [Quartus flow](Quartus-Flow)
 
-## Chisel-based Hardware design (beta-version)
+## Chisel-based Hardware design (beta)
 1) [Example](Example)
 
 ## Performance Simulator
