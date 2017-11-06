@@ -29,7 +29,7 @@ Provides a round-robin arbitration between multiple load (ReadMemoryArbiter) or 
 
 ### TypeRepacker
 A generic component used to convert data of one type to data of another type while data is streaming through it. 
-Only supports cases when data width of one type is divisible by data width of the other type. A common use of this component is to split a cacheline into objects of user type (including just reinterpretation of type if the data width of both types is the same). Similarly, it can be used to produce cachelines to write to memory while receiving user data on the input side. This is the reason we do not have AccUserOut, because a TypeRepacker chained with an AccOut achieves the goal. TypeRepacker has a companion object (see Scala's companion object) that allows to use it in design by chaining:
+Currently, only supports cases when data width of one type is divisible by data width of the other type. A common use of this component is to split a cacheline into objects of user type (including just reinterpretation of type if the data width of both types is the same). Similarly, it can be used to produce cachelines to write to memory while receiving user data on the input side. This is the reason we do not have AccUserOut, because a TypeRepacker chained with an AccOut achieves the goal. TypeRepacker has a companion object (see Scala's companion object) that allows to use it in design by chaining:
 
 ```scala
 va.io.in1 <> TypeRepacker(accin1.io.acc_out, to = va.io.in1.bits) 
