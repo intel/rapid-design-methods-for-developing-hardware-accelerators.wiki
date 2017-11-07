@@ -123,6 +123,9 @@ Then, we instantiate load units used to drive both inputs of the vector add. The
 The next part is how we connect the memory side ports of the load/store units to the primary IOs. Since we have two load units, we use a ReadMemArbiter class which has a companion object that creates a read arbiter, takes a list of load units and performs all necessary connections. It returns memory-level interface that we connect to the primary IOs of the accelerator. "<>" is used in Chisel to connect bundles. We overloaded this operator to connect pairs of memory read/response ports in AccioTypes.scala. 
 
 ```scala
+  va.io.in1 <> TypeRepacker(DecoupledStage(accin1.io.acc_out), to = va.io.in1.bits) 
+  va.io.in2 <> TypeRepacker(DecoupledStage(accin2.io.acc_out), to = va.io.in2.bits)
+
   accout.io.acc_data_in <> TypeRepacker(DelayModel(DecoupledStage(va.io.out),10, 2), to = accout.io.acc_data_in.bits) 
   //accout.io.acc_data_in <> TypeRepacker(DecoupledStage(va.io.out), to = accout.io.acc_data_in.bits) 
   
