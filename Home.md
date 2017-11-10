@@ -21,6 +21,7 @@
 8) Running Quartus: [Quartus flow](Quartus-Flow)
 
 ## Chisel-based Hardware Design (beta)
+We provide an alternative to SystemC-based hardware creation flow which is Chisel-based.
 0) [Introduction](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example)
 1) [Chisel HW library](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#chisel-hw-library)
 2) [Vector Add Example](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#vectoradd)
