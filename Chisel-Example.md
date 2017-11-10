@@ -148,10 +148,10 @@ object VecAddGen extends App {
   chisel3.Driver.execute(args, () => new HldAcceleratorWrapper(()=>new VectorAddTop(UInt(32.W), 16)))
 }
 ```
-Here you also see HldAccParams being imported. That ensures that the architecture parameters like cache line width and tag width are also correct. 
+Here you also see ```HldAccParams``` being imported. That ensures that the architecture parameters like cache line width and tag width are also correct. 
 Shell command ```sbt run``` will generate HldAcceleratorWrapper.v file that can be now integrated in the rest of HLD flow.
 
-For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as is for other Chisel designs that are generated using HldAcceleratorWrapper. The module name only may need to change. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```. See more on ```hld_defines.vh``` [here](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/CCIP-Integration)
+For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as is for other Chisel designs that are generated using ```HldAcceleratorWrapper```. The module name only may need to change. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```. See more on ```hld_defines.vh``` [here](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/CCIP-Integration)
 
 ## ASE simulation
 Here's an example of the vlog_files.list file needed for ASE simulation of the vectoradd design. 
