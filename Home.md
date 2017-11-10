@@ -21,7 +21,10 @@
 8) Running Quartus: [Quartus flow](Quartus-Flow)
 
 ## Chisel-based Hardware Design (beta)
-1) [Example](Chisel-Example)
+1) [Chisel HW library](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#chisel-hw-library)
+2) [Vector Add Example](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#vectoradd)
+3) [Integration of a Chisel accelerator](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#chisel-integration-flow)
+4) [ASE simulation and host code](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#ase-simulation)
 
 ## Performance Simulator
 1) User Guide for ASE Performance Simulator: [ASE Perf User Guide](ASE-perf)
