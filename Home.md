@@ -23,11 +23,11 @@
 ## Chisel-based Hardware Design (beta)
 We provide an alternative to SystemC-based hardware creation flow which is Chisel-based.
 
-0) [Introduction](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example)
-1) [Chisel HW library](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#chisel-hw-library)
-2) [Vector Add Example](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#vectoradd)
-3) [Integration of a Chisel accelerator](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#chisel-integration-flow)
-4) [ASE simulation and host code](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-Example#ase-simulation)
+0) [Introduction](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-based-HW-design)
+1) [Chisel HW library](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-based-HW-design#chisel-hw-library)
+2) [Vector Add Example](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-based-HW-design#vectoradd)
+3) [Integration of a Chisel accelerator](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-based-HW-design#chisel-integration-flow)
+4) [ASE simulation and host code](https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/Chisel-based-HW-design#ase-simulation)
 
 ## Performance Simulator
 1) User Guide for ASE Performance Simulator: [ASE Perf User Guide](ASE-perf)
