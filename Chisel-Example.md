@@ -151,6 +151,8 @@ object VecAddGen extends App {
 Here you also see HldAccParams being imported. That ensures that the architecture parameters like cache line width and tag width are also correct. 
 Shell command ```sbt run``` will generate HldAcceleratorWrapper.v file that can be now integrated in the rest of HLD flow.
 
-For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as it for other Chisel designs that are generated using HldAcceleratorWrapper. The module name only may need to be changed. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```.
+For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as is for other Chisel designs that are generated using HldAcceleratorWrapper. The module name only may need to change. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```. See more on ```hld_defines.vh``` (here)[https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/CCIP-Integration]
+
+SW host code for Chisel accelerator follows the same methodology as in the SystemC-based methodology. See vectoradd/hld/sw/vectoradd.cpp for the vectoradd example. In order to compile it, please make sure you set HLD_ROOT.
 
 
