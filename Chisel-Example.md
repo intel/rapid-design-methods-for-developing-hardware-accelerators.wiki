@@ -41,7 +41,7 @@ This connects the output ```acc_out``` of a load-unit ```accin1``` to an instanc
 This is an abstraction that implements a static data flow actor. It supports variable number of inputs and outputs, all of which are DecoupledIO (valid/ready/data triples). It fires when all inputs are valid and all outputs are ready and evaluates an arbitrary user function ```func```. In case if the ```func``` is not implemented, only tokens will be sent (data being "don't care"). This may be useful for early performance modeling and analysis.
 
 ## VectorAdd
-To show how those components work together, we suggest you explore this example. Here's the definition of class ```VecAddNoConfig``` from file VectorAdd.scala inside dataflow-building-blocks folder:
+To show how those components work together, we suggest you explore this example. Here's the definition of class ```VecAddNoConfig``` from file VectorAdd.scala inside VectorAdd folder:
 
 ```scala
 class VecAddNoConfigIO[T <: UInt](val gen : T, val vecLen : Int)(implicit params : AccParams) extends Module {
@@ -138,3 +138,19 @@ The top part of this block of code is responsible for getting data from a load u
 Another new companion object used in both of these lines is DecoupledStage. This is an easy way to register valid and data of any output of DecoupledIO type. We also provide MooreStage that also registers the ready signal. Note that the MooreStage requires an extra register on the datapath and thus has area overhead compared to the DecoupledStage. 
 
 The last three lines just connect request ports of load/store units to the primary IOs of the VecAddNoConfig module.
+
+## Chisel integration flow 
+In order to streamline integration, we provide two helper classes: HldAcceleratorIO and HldAcceleratorWrapper. The first class provides the IO ports that will help with integration later. It is based on Chisel types from AccioTypes.scala. We recommend the top accelerator module (like VectorAddTop) to derive from the HldAcceleratorIO. The second class can wrap a module that has the HldAcceleratorIO interface to the interface that conforms with the HLD integration methodology. Here's how it it used:
+
+```scala
+object VecAddGen extends App {
+  import HldAccParams._
+  chisel3.Driver.execute(args, () => new HldAcceleratorWrapper(()=>new VectorAddTop(UInt(32.W), 16)))
+}
+```
+Here you also see HldAccParams being imported. That ensures that the architecture parameters like cache line width and tag width are also correct. 
+Shell command ```sbt run``` will generate HldAcceleratorWrapper.v file that can be now integrated in the rest of HLD flow.
+
+For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as it for other Chisel designs that are generated using HldAcceleratorWrapper. The module name only may need to be changed. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```.
+
+
