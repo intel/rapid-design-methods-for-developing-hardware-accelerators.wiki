@@ -153,6 +153,7 @@ Shell command ```sbt run``` will generate HldAcceleratorWrapper.v file that can 
 
 For VectorAdd example, see RTL integration files in vectoradd/hld/rtl. ```vectoradd_acc_rtl.v``` is another wrapper that just renames Chisel port names and reset polarity. This file can be reused as is for other Chisel designs that are generated using HldAcceleratorWrapper. The module name only may need to change. This module name should match the module name inside ```hld_defines.vh``` file that is located next to ```vectoradd_acc_rtl.v```. See more on ```hld_defines.vh``` (here)[https://github.com/intel/rapid-design-methods-for-developing-hardware-accelerators/wiki/CCIP-Integration]
 
+## SW code
 SW host code for Chisel accelerator follows the same methodology as in the SystemC-based methodology. See vectoradd/hld/sw/vectoradd.cpp for the vectoradd example. In order to compile it, please make sure you set HLD_ROOT.
 
 
