@@ -140,7 +140,7 @@ Another new companion object used in both of these lines is DecoupledStage. This
 The last three lines just connect request ports of load/store units to the primary IOs of the VecAddNoConfig module.
 
 ## Chisel integration flow 
-In order to streamline integration, we provide two helper classes: HldAcceleratorIO and HldAcceleratorWrapper. The first class provides the IO ports that will help with integration later. It is based on Chisel types from AccioTypes.scala. We recommend the top accelerator module (like VectorAddTop) to derive from the HldAcceleratorIO. The second class can wrap a module that has the HldAcceleratorIO interface to the interface that conforms with the HLD integration methodology. Here's how it it used:
+In order to streamline integration, we provide two helper classes: ```HldAcceleratorIO``` and ```HldAcceleratorWrapper```. The first class provides the IO ports that will help with integration later. It is based on Chisel types from AccioTypes.scala. We recommend the top accelerator module (like VectorAddTop) to derive from the HldAcceleratorIO. The second class can wrap a module that has the HldAcceleratorIO interface to the interface that conforms with the HLD integration methodology. Here's how it it used:
 
 ```scala
 object VecAddGen extends App {
