@@ -35,7 +35,7 @@ Currently, only supports cases when data width of one type is divisible by data 
 va.io.in1 <> TypeRepacker(accin1.io.acc_out, to = va.io.in1.bits) 
 ```
 
-This connects the output ```acc_out``` of a load-unit ```accin1``` to an instance of ```TypeRepacker``` (also created in the companion object) that converts it to type of ```va.io.in1.bits``` and returns the output of corresponding type that can be connected directly to an accelerator input. 
+This connects the output ```acc_out``` of a load-unit ```accin1``` to an instance of ```TypeRepacker``` (also created in the companion object) that converts it to type of ```va.io.in1.bits``` and returns the DecoupledIO version of the output of corresponding type that can be connected directly to an accelerator input. 
 
 ### SDFActor
 This is an abstraction that implements a static data flow actor. It supports variable number of inputs and outputs, all of which are DecoupledIO (valid/ready/data triples). It fires when all inputs are valid and all outputs are ready and evaluates an arbitrary user function ```func```. In case if the ```func``` is not implemented, only tokens will be sent (data being "don't care"). This may be useful for early performance modeling and analysis.
