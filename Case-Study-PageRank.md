@@ -1,4 +1,4 @@
-## Case Study: Sobel Filter
+## Case Study: Page Rank
 
 ### Location
 This case study is located in `$HLD_ROOT/design-examples/pagerank`.
