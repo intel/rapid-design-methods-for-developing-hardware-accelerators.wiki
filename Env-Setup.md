@@ -31,7 +31,10 @@ make install
 ```
 cd $HOME
 git clone https://github.com/google/googletest
-cd googletest/googletest/make
+cd googletest/googletest/
+mkdir mybuild
+cd mybuild
+cmake ..
 make
 ```
 
